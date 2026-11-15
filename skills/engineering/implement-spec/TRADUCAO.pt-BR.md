@@ -44,9 +44,18 @@ Um **ticket de gate** só avança quando uma pessoa executa uma ação (um `terr
 - **Reaplique depois de uma correção tardia.** Uma correção depois de um gate (falhas de estado compartilhado no passo 7, achados da revisão no passo 8) que muda o que um gate confirmado já aplicou deixa esse gate pendente de novo: desmarque o critério dele e, depois do merge da correção e antes do passo 9, prepare, peça, verifique e registre de novo como acima, para que o que foi aplicado continue correspondendo a um commit.
 - **Sem humano disponível** (headless, executado como subagente, ninguém acompanhando): termine todos os tickets independentes, depois pare bloqueado e reporte cada gate pendente com o comando exato. Nunca contorne um gate.
 
+## Mais de um projeto
+
+Quando a especificação abre com o aviso `Multi-project feature`, ou o "Blocked by" de um ticket tem uma entrada escrita `<projeto>: <NN>-<slug>`, os tickets de outros projetos fazem parte do grafo, mas não desta execução. Com um projeto só e nenhuma entrada assim, ignore esta seção.
+
+- **Leia a dependência.** Para cada bloqueador `<projeto>: <NN>-<slug>`, se a pasta desse projeto estiver acessível, leia o status do ticket lá. Pronto (`ready-for-human`, ou fechado num tracker real) significa bloqueador atendido. Não pronto, ou pasta inacessível, conta como bloqueado: o ticket fica fora da fronteira, a execução segue com todos os tickets livres e não para.
+- **Nunca altere outro projeto.** Só leia. A única exceção é a especificação irmã, abaixo.
+- **Mudança na especificação se espalha.** Se esta execução mudar a especificação (uma correção achada durante a construção, por exemplo), aplique a mesma mudança em cada especificação irmã acessível listada no aviso, para o **Contract** continuar idêntico em todas.
+- **Relatório.** O relatório final lista cada ticket que ficou esperando outro projeto, com o ticket de que depende (`<projeto>: <NN>-<slug>`), e cada especificação irmã que não foi possível atualizar.
+
 ## Passos
 
-1. Leia a especificação e os tickets para entender o grafo de tarefas.
+1. Leia a especificação e os tickets para entender o grafo de tarefas. Resolva os bloqueadores entre projetos conforme **Mais de um projeto**.
 
 2. (opcional) Use um **subagente de exploração** (conforme **Modelos e esforço**) para fazer qualquer exploração exigida pelos tickets: arquivos relevantes da base de código ou documentação externa. Garanta que o subagente de exploração consiga salvar arquivos: ele deve gravar as notas em markdown em um diretório fora do repositório, acessível a todos os subagentes futuros. Assim, os **subagentes implementadores** se concentram na implementação, e não na exploração.
 
@@ -59,15 +68,15 @@ Um **ticket de gate** só avança quando uma pessoa executa uma ação (um `terr
 
 5. Assim que um **subagente implementador** terminar, faça você mesmo o merge do trabalho dele no branch de integração, no checkout onde o branch de integração está (o checkout principal, onde os gates são preparados): `git merge --no-ff -m "Merge <ref do ticket>: <título do ticket>" <branch do implementador>`. O implementador já fez merge da ponta da integração antes de reportar que terminou, então isso quase sempre é limpo. Se falhar por qualquer motivo (um conflito, ou o git se recusando a mexer em arquivos não commitados), rode `git merge --abort` quando houver um merge em andamento e então passe o merge para um **subagente de merge** (veja **Modelos e esforço**). Nunca resolva um conflito inline.
 
-6. Se isso alterar a **fronteira** de tickets disponíveis, dispare mais **subagentes implementadores** para trabalhar nos novos tickets. Isso permite máxima concorrência. Um ticket de gate na fronteira é tratado conforme **Gates humanos**, não disparado.
+6. Se isso alterar a **fronteira** de tickets disponíveis, dispare mais **subagentes implementadores** para trabalhar nos novos tickets. Isso permite máxima concorrência. Um ticket bloqueado por outro projeto fica fora da fronteira até esse bloqueador estar pronto. Um ticket de gate na fronteira é tratado conforme **Gates humanos**, não disparado.
 
 7. Quando todos os tickets estiverem concluídos e mesclados, rode os **testes de estado compartilhado** uma única vez, em série, no branch de integração (sem nenhum outro subagente rodando). Implementadores em paralelo compartilham o mesmo banco, portas e serviços, então esses testes corromperiam os dados uns dos outros se rodassem durante os passos 4 a 6. Corrija todas as falhas em um único **subagente implementador** de correção novo e rode de novo apenas os testes que falharam. Num repositório sem suíte de testes, rode uma vez as checagens disponíveis do repositório no branch de integração e diga no relatório final que não havia suíte de testes. Checagens de estado compartilhado manuais (um `curl` de outro país, um celular no 4G) viram um ticket de gate conforme **Gates humanos**: peça à pessoa, uma vez, a lista exata do que testar, com a condição de sucesso de cada item.
 
 8. Chame a ferramenta Skill com `review-axes` no branch de integração, passando o caminho da especificação como argumento de spec. Passe a ela os critérios que uma pessoa confirmou em um gate (marcados `- [x]` pela confirmação) e diga que não devem ser desmarcados, já que ela sincroniza as caixas a partir do código. Depois que ela retornar, marque de novo qualquer um que ela tenha voltado para `- [ ]` antes do passo 9. Corrija todos os problemas levantados pela revisão em um único **subagente implementador** de correção novo. Se as correções tocarem código coberto por testes de estado compartilhado, rode esses testes de novo, em série, depois.
 
-9. Se existir um PR em rascunho, marque-o como pronto para revisão. Caso contrário, resolva cada ticket da forma como o issue tracker encerra o trabalho e informe o branch de integração, com a tabela de ticket, modelo e esforço de **Modelos e esforço**.
+9. Se existir um PR em rascunho, marque-o como pronto para revisão. Caso contrário, resolva cada ticket da forma como o issue tracker encerra o trabalho e informe o branch de integração, com a tabela de ticket, modelo e esforço de **Modelos e esforço** e o que **Mais de um projeto** manda relatar.
    Em um tracker local em markdown, resolver um ticket significa marcar o arquivo dele no checkout principal (não em um worktree): troque cada critério de aceitação que o branch de integração implementa para `- [x]`, com base no relatório de Spec do passo 8 e no trabalho mesclado do ticket, deixe os não atendidos como `- [ ]` (um critério de gate confirmado pela pessoa fica marcado) e defina `Status: ready-for-human` quando todas as caixas estiverem marcadas. Um ticket com alguma caixa desmarcada mantém o status e é listado no relatório. É isso que o `/archive-feature` verifica antes de arquivar a funcionalidade.
 
 10. Limpe todos os worktrees dos **subagentes implementadores** e seus branches locais temporários.
 
-<!-- aligned-with: sha256:1a41ee394727cf493b09342ccdd6784bf283aad2e0224796e23c38350afd2df0 -->
+<!-- aligned-with: sha256:0303afe4617e1ac2870948b2f5b09c6c5c1f5add3caf5f0f919f756390b9646d -->

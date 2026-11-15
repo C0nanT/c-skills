@@ -55,6 +55,12 @@ With nobody to answer (headless, or run as a subagent), the independent tickets 
 
 The closing `review-axes` step syncs boxes from the code, so the orchestrator names the person-confirmed criteria to it and re-ticks any it flipped back before resolving the tickets.
 
+## When the spec spans several projects
+
+If the spec opens with the multi-project notice written by [to-spec](./to-spec.md), or a ticket's "Blocked by" has an entry like `back: 02-endpoint-pix`, the run treats that entry as a dependency in another project. When that project's folder is reachable, it reads the ticket's status there: ready means the blocker is met. Not ready, or not reachable, counts as blocked, so the ticket waits while every free ticket gets built, and the run does not stop.
+
+The run only reads other projects and never edits their files. The one exception is the sibling spec: if the run changes the spec (a correction found while building), it applies the same change to the sibling specs it can reach, so the **Contract** stays identical. The final report lists each ticket left waiting on another project with the ticket it depends on, and each sibling spec it could not update. With one project, none of this applies.
+
 ## The integration branch
 
 Everything lands on one branch. Each implementer:
@@ -126,6 +132,7 @@ A worktree holds only what git tracks. Tests that read gitignored fixtures, loca
 - Merges into the integration branch are one merge commit per ticket, done by the orchestrator, with a merger subagent only when a merge conflicted.
 - The run ends on one branch with every ticket resolved, and a PR only if your tracker wanted one.
 - A human gate is asked for once, with the exact command, and the report lists it as "confirmed by the person" (or as blocked, with the pending command, if nobody was there).
+- On a multi-project spec, tickets blocked by another project wait while the free ones get built, and the report names what is waiting and which sibling specs were not updated.
 - On a local tracker, every finished ticket file has its boxes ticked and `Status: ready-for-human`, so [archive-feature](./archive-feature.md) can close the feature.
 
 ## Where it fits
