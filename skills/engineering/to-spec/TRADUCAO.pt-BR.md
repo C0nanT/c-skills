@@ -14,7 +14,7 @@ Esta skill pega o contexto da conversa atual e o entendimento da base de código
 - Quando a funcionalidade abrange mais de um projeto, a separação proposta vai no mesmo lote (veja "Mais de um projeto").
 - Depois escreva a especificação. Nunca fique parado esperando respostas que você poderia ter assumido e sinalizado.
 
-Se nada alcançar esse critério, escreva a especificação sem perguntar nada, exceto os seams (e a separação em projetos, quando há mais de um): esses são sempre confirmados, no lote ou na única pergunta curta.
+Se nada alcançar esse critério, escreva a especificação sem perguntar nada, exceto os seams (e a separação em projetos, quando há mais de um): esses são sempre confirmados, no lote ou na única pergunta curta sobre os seams.
 
 ## Processo
 
@@ -44,6 +44,8 @@ Os candidatos vêm de três lugares:
 - Quando a sessão está numa pasta que não é repositório git (uma pasta-mãe com vários projetos), as subpastas dela que são repositórios git (só um nível abaixo).
 - As pastas do `additionalDirectories` que são repositórios git.
 
+O nome de um projeto é o nome da pasta do repositório. Para achar a pasta de um projeto irmão a partir do nome, procure esse nome nas mesmas três fontes.
+
 Só recebe spec o candidato em que a funcionalidade mexe. Detecte isso pela conversa e pelo que você explorou; não pergunte quais candidatos existem.
 
 Com um projeto só, ignore o resto desta seção: nada muda.
@@ -68,11 +70,11 @@ Com mais de um, coloque a separação proposta (quais projetos, e o que fica em 
 
 > **Multi-project feature.** (Só quando há mais de um projeto; omita caso contrário. Fica no topo, abaixo da linha `Status:` no markdown local.)
 >
-> This feature spans more than one project. Any change to this spec must be repeated in the sibling specs:
+> Esta funcionalidade abrange mais de um projeto. Qualquer mudança nesta especificação deve ser repetida nas especificações irmãs:
 >
-> - `<project>: .scratch/<feature-slug>/SPEC.md`
+> - `<project>: <onde a spec está>`
 >
-> (Um item por irmã, só o nome do projeto e o caminho relativo, nunca um caminho absoluto.)
+> (Um item por irmã, com o nome do projeto e onde a spec está: o caminho relativo `.scratch/<feature-slug>/SPEC.md` no markdown local, ou a referência da issue, como `owner/repo#12`, num tracker. Nunca um caminho absoluto.)
 
 ## Problem Statement
 
@@ -133,4 +135,4 @@ Quaisquer outras observações sobre a funcionalidade.
 
 </spec-template>
 
-<!-- aligned-with: sha256:63cb922e4ea16243f7383881eea833ed3973052bec4c7732ce26988462491fa4 -->
+<!-- aligned-with: sha256:dd68f9bb509498f3d241d7b24c234dc598597daacc490b1df7c464981137007e -->

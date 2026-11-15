@@ -92,10 +92,10 @@ Do NOT close or modify any parent issue.
 
 When the spec opens with the `Multi-project feature` notice, the feature spans several projects (git repositories) and `/to-spec` wrote one spec per project. With one project, ignore this section: nothing changes.
 
-Read the sibling specs the notice lists (`<project>: <relative path>`) and the **Contract** section, then break down every accessible project in this one run:
+Read the sibling specs the notice lists (`<project>: <where the spec is>`: a relative path, or an issue reference on a tracker) and the **Contract** section, finding each project's folder by the rule in `/to-spec`'s "More than one project", then break down every accessible project in this one run:
 
 - Each project numbers its tickets from `01` and publishes to its own tracker: the destination chain in step 6 runs once for each project.
-- A dependency between projects goes in "Blocked by" as text, `<project>: <NN>-<slug>` (for example `back: 02-endpoint-pix`), in both templates. It stays text even where the tracker has native blocking edges, because a native edge cannot cross trackers. Dependencies inside a project follow the usual rules.
+- A dependency between projects goes in "Blocked by" as text, `<project>: <ticket ref>` (`<NN>-<slug>` on local markdown, for example `back: 02-endpoint-pix`; the issue reference on a tracker, for example `back: owner/repo#14`), in both templates. It stays text even where the tracker has native blocking edges, because a native edge cannot cross trackers. Dependencies inside a project follow the usual rules.
 - The slice stays vertical inside its project. The side that consumes the contract is built and tested against the **Contract**, not against the other project's code, so it can land without waiting for the other side.
 - When the feature needs to be proven across the projects, end with one **integration ticket** in one of them, blocked by the tickets of both sides. When only a person can run the end-to-end check, make it a **gate ticket** instead (`> **Gate:** human: <what the person does>`).
 - A project whose repository or spec this session cannot read gets no tickets. List it at the end as pending, so the run can be repeated for it.
@@ -115,7 +115,7 @@ Read the sibling specs the notice lists (`<project>: <relative path>`) and the *
 
 **Seams:** the seams from the spec's Testing Decisions that this ticket exercises, one per bullet. If the ticket tests no seam (for example a pure config change), write "None" explicitly. Never leave the line out.
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)". A ticket in another project is written `<project>: <NN>-<slug>`.
+**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)". A ticket in another project is written `<project>: <ticket ref>`.
 
 Status: ready-for-agent
 
@@ -152,7 +152,7 @@ The seams from the spec's Testing Decisions that this ticket exercises, one per 
 
 ## Blocked by
 
-- A reference to each blocking ticket, or "None (can start immediately)". A ticket in another project is written `<project>: <NN>-<slug>`. Omit this section when every blocker was set as a native edge.
+- A reference to each blocking ticket, or "None (can start immediately)". A ticket in another project is written `<project>: <ticket ref>`. Omit this section when every blocker was set as a native edge.
 
 </issue-template>
 

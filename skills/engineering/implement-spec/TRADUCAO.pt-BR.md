@@ -46,12 +46,12 @@ Um **ticket de gate** só avança quando uma pessoa executa uma ação (um `terr
 
 ## Mais de um projeto
 
-Quando a especificação abre com o aviso `Multi-project feature`, ou o "Blocked by" de um ticket tem uma entrada escrita `<projeto>: <NN>-<slug>`, os tickets de outros projetos fazem parte do grafo, mas não desta execução. Com um projeto só e nenhuma entrada assim, ignore esta seção.
+Quando a especificação abre com o aviso `Multi-project feature`, ou o "Blocked by" de um ticket tem uma entrada escrita `<projeto>: <ref do ticket>`, os tickets de outros projetos fazem parte do grafo, mas não desta execução. Com um projeto só e nenhuma entrada assim, ignore esta seção.
 
-- **Leia a dependência.** Para cada bloqueador `<projeto>: <NN>-<slug>`, se a pasta desse projeto estiver acessível, leia o status do ticket lá. Pronto (`ready-for-human`, ou fechado num tracker real) significa bloqueador atendido. Não pronto, ou pasta inacessível, conta como bloqueado: o ticket fica fora da fronteira, a execução segue com todos os tickets livres e não para.
+- **Leia a dependência.** Para cada bloqueador `<projeto>: <ref do ticket>` (`<NN>-<slug>` no markdown local, a referência da issue num tracker), ache a pasta do projeto pela regra de "Mais de um projeto" do `/to-spec`; se ela estiver acessível, leia o status do ticket lá. Pronto (`ready-for-human`, ou fechado num tracker real) significa bloqueador atendido. Não pronto, ou pasta inacessível, conta como bloqueado: o ticket fica fora da fronteira, a execução segue com todos os tickets livres e não para.
 - **Nunca altere outro projeto.** Só leia. A única exceção é a especificação irmã, abaixo.
-- **Mudança na especificação se espalha.** Se esta execução mudar a especificação (uma correção achada durante a construção, por exemplo), aplique a mesma mudança em cada especificação irmã acessível listada no aviso, para o **Contract** continuar idêntico em todas.
-- **Relatório.** O relatório final lista cada ticket que ficou esperando outro projeto, com o ticket de que depende (`<projeto>: <NN>-<slug>`), e cada especificação irmã que não foi possível atualizar.
+- **Mudança na especificação se espalha.** Se esta execução mudar a especificação (uma correção achada durante a construção, por exemplo), aplique a mesma mudança em cada especificação irmã acessível listada no aviso (um caminho, ou a referência da issue num tracker), para o **Contract** continuar idêntico em todas.
+- **Relatório.** O relatório final lista cada ticket que ficou esperando outro projeto, com o ticket de que depende (`<projeto>: <ref do ticket>`), e cada especificação irmã que não foi possível atualizar.
 
 ## Passos
 
@@ -79,4 +79,4 @@ Quando a especificação abre com o aviso `Multi-project feature`, ou o "Blocked
 
 10. Limpe todos os worktrees dos **subagentes implementadores** e seus branches locais temporários.
 
-<!-- aligned-with: sha256:0303afe4617e1ac2870948b2f5b09c6c5c1f5add3caf5f0f919f756390b9646d -->
+<!-- aligned-with: sha256:aca8b0d24be12e89b34e63d3bb4754c51d3d199571484e2ac20930d495c312b9 -->

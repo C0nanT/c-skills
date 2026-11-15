@@ -16,6 +16,12 @@ _Avoid_: issue (use only when naming a real object on an external tracker: a Git
 **Spec**:
 The document a set of **Tickets** comes from, written by `to-spec`. Locally, `SPEC.md` beside the feature's `tickets/` folder.
 
+**Project**:
+A git repository. A monorepo is one **Project**; a folder that is not a git repository is never one. When a feature spans several, `to-spec` writes one **Spec** per **Project**.
+
+**Contract**:
+The section, word for word identical in every **Spec** of a multi-project feature, that describes the seam between the **Projects** (routes, payloads, events).
+
 **Decision ticket**:
 A `wayfinder` unit: a child **Ticket** of a `wayfinder:map` holding a *question* whose resolution is a decision, not a slice of a build to execute. The **decision** qualifier is what keeps it distinct from an implementation ticket; `wayfinder` introduces the term, then uses "ticket".
 
@@ -26,6 +32,7 @@ A canonical state-machine label applied to a **Ticket** (e.g. `needs-triage`, `r
 
 - An **Issue tracker** holds many **Tickets**
 - A **Spec** produces one or more **Tickets**
+- A multi-project feature has one **Spec** per **Project**, all sharing one **Contract**
 - A **Ticket** carries one **Triage role** at a time
 - A **Decision ticket** is a **Ticket** (a child of a `wayfinder:map`)
 

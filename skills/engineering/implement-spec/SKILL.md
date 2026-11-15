@@ -46,12 +46,12 @@ A **gate ticket** only advances when a person performs an action (a `terraform a
 
 ## More than one project
 
-When the spec opens with the `Multi-project feature` notice, or a ticket's "Blocked by" has an entry written `<project>: <NN>-<slug>`, the tickets of other projects are part of the graph but not part of this run. With one project and no such entry, skip this section.
+When the spec opens with the `Multi-project feature` notice, or a ticket's "Blocked by" has an entry written `<project>: <ticket ref>`, the tickets of other projects are part of the graph but not part of this run. With one project and no such entry, skip this section.
 
-- **Read the dependency.** For each `<project>: <NN>-<slug>` blocker, if that project's folder is accessible, read the ticket's status there. Ready (`ready-for-human`, or closed on a real tracker) means the blocker is met. Not ready, or the folder is not accessible, counts as blocked: the ticket stays off the frontier, the run carries on with every free ticket and does not stop.
+- **Read the dependency.** For each `<project>: <ticket ref>` blocker (`<NN>-<slug>` on local markdown, the issue reference on a tracker), find the project's folder by the rule in `/to-spec`'s "More than one project"; if it is accessible, read the ticket's status there. Ready (`ready-for-human`, or closed on a real tracker) means the blocker is met. Not ready, or the folder is not accessible, counts as blocked: the ticket stays off the frontier, the run carries on with every free ticket and does not stop.
 - **Never edit another project.** Only read it. The one exception is the sibling spec, below.
-- **Spec changes spread.** If this run changes the spec (a correction found while building, say), apply the same change to each accessible sibling spec listed in the notice, so the **Contract** stays identical in all.
-- **Report.** The final report lists each ticket left waiting on another project with the ticket it depends on (`<project>: <NN>-<slug>`), and each sibling spec it could not update.
+- **Spec changes spread.** If this run changes the spec (a correction found while building, say), apply the same change to each accessible sibling spec listed in the notice (a path, or an issue reference on a tracker), so the **Contract** stays identical in all.
+- **Report.** The final report lists each ticket left waiting on another project with the ticket it depends on (`<project>: <ticket ref>`), and each sibling spec it could not update.
 
 ## Steps
 
