@@ -14,7 +14,7 @@ Se rótulos de triagem ou convenções do tracker forem necessários e não exis
 
 ### 1. Reúna o contexto
 
-Trabalhe a partir do que já estiver no contexto da conversa. Se o usuário passar uma referência (um caminho de especificação, um número ou URL de issue) como argumento, busque-a e leia o corpo completo e os comentários.
+Trabalhe a partir do que já estiver no contexto da conversa. Se o usuário passar uma referência (um caminho de especificação, um número ou URL de issue) como argumento, busque-a e leia o corpo completo e os comentários. Se a especificação abrir com o aviso `Multi-project feature`, veja "Mais de um projeto" abaixo.
 
 ### 2. Explore a base de código (opcional)
 
@@ -34,6 +34,8 @@ Divida o trabalho em tickets de **tracer bullet**.
 - Qualquer pré-fatoração deve ser feita antes de tudo
 
 </vertical-slice-rules>
+
+Com mais de um projeto, a fatia é vertical dentro de cada projeto (veja "Mais de um projeto").
 
 Dê a cada ticket as suas **arestas de bloqueio**: os outros tickets que precisam estar concluídos antes que ele possa começar. Um ticket sem bloqueadores pode começar imediatamente.
 
@@ -64,7 +66,7 @@ Apresente o detalhamento proposto como uma lista numerada. Para cada ticket, mos
 - **Título**: nome curto e descritivo
 - **Dificuldade**: o nível e o modelo sugerido
 - **Gate**: apenas para um ticket de gate, o que a pessoa precisa fazer
-- **Bloqueado por**: quais outros tickets (se houver) precisam ser concluídos antes
+- **Bloqueado por**: quais outros tickets (se houver) precisam ser concluídos antes (com mais de um projeto, mostre o detalhamento agrupado por projeto)
 - **O que entrega**: o comportamento de ponta a ponta que este ticket torna possível
 
 **Não peça confirmação antes de publicar.** Publique logo depois de mostrar a lista: nada de pausa com "isto está bom?". Só pare e itere com o usuário antes se ele tiver pedido explicitamente, nesta execução, para revisar ou aprovar o detalhamento antes da publicação.
@@ -86,6 +88,18 @@ Trabalhe a **fronteira**: qualquer ticket cujos bloqueadores estejam todos concl
 
 NÃO feche nem modifique nenhuma issue-pai.
 
+## Mais de um projeto
+
+Quando a especificação abre com o aviso `Multi-project feature`, a funcionalidade abrange vários projetos (repositórios git) e o `/to-spec` escreveu uma spec por projeto. Com um projeto só, ignore esta seção: nada muda.
+
+Leia as specs irmãs que o aviso lista (`<project>: <caminho relativo>`) e a seção **Contract**, e então detalhe todos os projetos acessíveis nesta única execução:
+
+- Cada projeto numera os seus tickets a partir de `01` e publica no próprio tracker: a cadeia de destino do passo 6 roda uma vez para cada projeto.
+- Uma dependência entre projetos vai em "Blocked by" como texto, `<project>: <NN>-<slug>` (por exemplo `back: 02-endpoint-pix`), nos dois modelos. Continua sendo texto mesmo onde o tracker tem arestas nativas de bloqueio, porque uma aresta nativa não atravessa trackers. As dependências dentro de um projeto seguem as regras de sempre.
+- A fatia continua vertical dentro do seu projeto. O lado que consome o contrato é construído e testado contra o **Contract**, não contra o código do outro projeto, e assim pode ser entregue sem esperar o outro lado.
+- Quando a funcionalidade precisa ser comprovada entre os projetos, termine com um **ticket de integração** em um deles, bloqueado pelos tickets dos dois lados. Quando só uma pessoa pode rodar a verificação de ponta a ponta, faça dele um **ticket de gate** (`> **Gate:** human: <what the person does>`).
+- Um projeto cujo repositório ou spec esta sessão não consegue ler fica sem tickets. Liste-o no fim como pendente, para que a execução possa ser repetida para ele.
+
 <local-ticket-template>
 
 ```markdown
@@ -101,7 +115,7 @@ NÃO feche nem modifique nenhuma issue-pai.
 
 **Seams:** the seams from the spec's Testing Decisions that this ticket exercises, one per bullet. If the ticket tests no seam (for example a pure config change), write "None" explicitly. Never leave the line out.
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)". A ticket in another project is written `<project>: <NN>-<slug>`.
 
 Status: ready-for-agent
 
@@ -138,10 +152,10 @@ Os seams das Testing Decisions da especificação que este ticket exercita, um p
 
 ## Blocked by
 
-- Uma referência a cada ticket bloqueador, ou "None (can start immediately)". Omita esta seção quando os bloqueadores tiverem sido definidos como arestas nativas.
+- Uma referência a cada ticket bloqueador, ou "None (can start immediately)". Um ticket de outro projeto é escrito `<project>: <NN>-<slug>`. Omita esta seção quando todos os bloqueadores tiverem sido definidos como arestas nativas.
 
 </issue-template>
 
 Em qualquer uma das formas, evite caminhos de arquivo específicos ou trechos de código: eles ficam desatualizados rápido. Exceção: se um protótipo produziu um trecho que codifica uma decisão com mais precisão do que a prosa consegue (máquina de estados, reducer, schema, formato de tipo), inclua-o e observe brevemente que veio de um protótipo. Reduza ao essencial das partes ricas em decisão, não uma demo funcional; apenas os pontos importantes.
 
-<!-- aligned-with: sha256:46991995b1f4e80076e3421af990bcafad9c5769e94120a173b39d427e19770b -->
+<!-- aligned-with: sha256:a0a5d87724b58c64624037e30f12185e353f7a3b245ab4382647efbd61c98f77 -->

@@ -14,7 +14,7 @@ If triage labels or tracker conventions are needed and missing, run `/setup-skil
 
 ### 1. Gather context
 
-Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments. If the spec opens with the `Multi-project feature` notice, see "More than one project" below.
 
 ### 2. Explore the codebase (optional)
 
@@ -34,6 +34,8 @@ Break the work into **tracer bullet** tickets.
 - Any prefactoring should be done first
 
 </vertical-slice-rules>
+
+With more than one project, the slice is vertical inside each project (see "More than one project").
 
 Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
 
@@ -64,7 +66,7 @@ Present the proposed breakdown as a numbered list. For each ticket, show:
 - **Title**: short descriptive name
 - **Difficulty**: the tier and the suggested model
 - **Gate**: for a gate ticket only, what the person has to do
-- **Blocked by**: which other tickets (if any) must complete first
+- **Blocked by**: which other tickets (if any) must complete first (with more than one project, show the breakdown grouped by project)
 - **What it delivers**: the end-to-end behaviour this ticket makes work
 
 **Do not ask for confirmation before publishing.** Publish straight after showing the list: no "does this look good?" pause. Only stop and iterate with the user first if they explicitly asked to review or approve the breakdown before publishing for this run.
@@ -86,6 +88,18 @@ Work the **frontier**: any ticket whose blockers are all done. For a purely line
 
 Do NOT close or modify any parent issue.
 
+## More than one project
+
+When the spec opens with the `Multi-project feature` notice, the feature spans several projects (git repositories) and `/to-spec` wrote one spec per project. With one project, ignore this section: nothing changes.
+
+Read the sibling specs the notice lists (`<project>: <relative path>`) and the **Contract** section, then break down every accessible project in this one run:
+
+- Each project numbers its tickets from `01` and publishes to its own tracker: the destination chain in step 6 runs once for each project.
+- A dependency between projects goes in "Blocked by" as text, `<project>: <NN>-<slug>` (for example `back: 02-endpoint-pix`), in both templates. It stays text even where the tracker has native blocking edges, because a native edge cannot cross trackers. Dependencies inside a project follow the usual rules.
+- The slice stays vertical inside its project. The side that consumes the contract is built and tested against the **Contract**, not against the other project's code, so it can land without waiting for the other side.
+- When the feature needs to be proven across the projects, end with one **integration ticket** in one of them, blocked by the tickets of both sides. When only a person can run the end-to-end check, make it a **gate ticket** instead (`> **Gate:** human: <what the person does>`).
+- A project whose repository or spec this session cannot read gets no tickets. List it at the end as pending, so the run can be repeated for it.
+
 <local-ticket-template>
 
 ```markdown
@@ -101,7 +115,7 @@ Do NOT close or modify any parent issue.
 
 **Seams:** the seams from the spec's Testing Decisions that this ticket exercises, one per bullet. If the ticket tests no seam (for example a pure config change), write "None" explicitly. Never leave the line out.
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
+**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)". A ticket in another project is written `<project>: <NN>-<slug>`.
 
 Status: ready-for-agent
 
@@ -138,7 +152,7 @@ The seams from the spec's Testing Decisions that this ticket exercises, one per 
 
 ## Blocked by
 
-- A reference to each blocking ticket, or "None (can start immediately)". Omit this section when blockers were set as native edges.
+- A reference to each blocking ticket, or "None (can start immediately)". A ticket in another project is written `<project>: <NN>-<slug>`. Omit this section when every blocker was set as a native edge.
 
 </issue-template>
 

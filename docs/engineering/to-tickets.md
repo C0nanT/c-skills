@@ -32,6 +32,14 @@ This is the rule people break most often. One team ran a 26-ticket stack sliced 
 
 Two things happen before anything is published. `to-tickets` looks for prefactoring: "make the change easy, then make the easy change", and orders that work first. It then shows you the breakdown as a numbered list, granularity, blocking edges, what to merge or split, and publishes right away, no confirmation pause, unless you explicitly ask it to hold for review first. It publishes blockers first so each ticket's "Blocked by" can reference a real ticket.
 
+## When the spec spans several projects
+
+If the spec opens with the multi-project notice written by [to-spec](./to-spec.md), `to-tickets` reads the sibling specs it lists and publishes the tickets of every project it can reach in one run. Each project numbers its own tickets from `01` and uses its own tracker, so the tracker is chosen once per project.
+
+A dependency across projects is written as text in "Blocked by", as `project: NN-slug` (for example `back: 02-endpoint-pix`), in both the local ticket and the issue. It stays text even on a tracker with native blocking links, because those cannot cross trackers.
+
+The slice stays vertical inside each project. The side that consumes the contract is built and tested against the spec's **Contract** section, not against the other project's code, so it does not wait for the other side. When the feature needs a check across the projects, the last ticket is an integration ticket in one of them, blocked by both sides, or a gate ticket if only a person can run the end-to-end test. A project the session cannot read gets no tickets and is listed at the end as pending. With one project, none of this applies.
+
 ## Blocking edges
 
 The edges are the point of the artifact. They work in two ways, depending on the tracker:
@@ -109,6 +117,7 @@ The skill stops at the artifact, and there is no auto-dispatch mode. Dispatch is
 - The list comes back to you numbered, with a "Blocked by" line on each, before anything is published.
 - The ticket at the top has no blockers and can be started immediately.
 - Each ticket lists the seams it exercises, or says "None" explicitly.
+- On a multi-project spec, every reachable project got its own tickets numbered from `01`, cross-project blockers read `project: NN-slug`, and unreachable projects are listed as pending.
 - A step only a person can do is its own ticket, with a `Gate` line under `Difficulty`, and it blocks the tickets that depend on it.
 - Each ticket opens with a difficulty tier and a model suggestion, and most of them read Standard.
 - Nothing in a ticket body is a file path or a line number, except a snippet a prototype produced.
