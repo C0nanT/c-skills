@@ -22,7 +22,7 @@ Skills live under `skills/`:
 
 Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
 
-Install commands are copied verbatim from [.agents/install-block.md](../.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace, the recommended route on Claude Code; skills.sh is the alternative for other harnesses, editable copies and unpromoted skills. Run `claude plugin validate . --strict` after touching either manifest. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](../.agents/adr/0002-ship-as-a-claude-code-plugin.md).
+Install commands are copied verbatim from [.agents/install-block.md](../.agents/install-block.md). `.claude-plugin/marketplace.json` makes the repo its own single-plugin marketplace, the recommended route on Claude Code; skills.sh is the alternative for other harnesses, editable copies and unpromoted skills. Run `claude plugin validate . --strict` after touching either manifest. Bump `version` in `.claude-plugin/plugin.json` with every change that lands on `main` (minor for a new or changed behaviour, patch for a fix): `claude plugin update` compares only that number, so without a bump installed users never receive the change. Why a Claude plugin but not (yet) a Codex one lives in [.agents/adr/0002-ship-as-a-claude-code-plugin.md](../.agents/adr/0002-ship-as-a-claude-code-plugin.md).
 
 ## Dev-only skills (`.agents/local-skills/`)
 
