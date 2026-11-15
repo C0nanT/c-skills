@@ -45,6 +45,8 @@ Candidates come from three places:
 - When the session is in a folder that is not a git repository (a parent folder holding several projects), its subfolders that are git repositories (one level down only).
 - The folders in `additionalDirectories` that are git repositories.
 
+A project's name is the name of its repository folder. To find a sibling project's folder from its name, look for that name among the same three sources.
+
 Only a candidate the feature touches gets a spec. Detect this from the conversation and what you explored; do not ask which candidates exist.
 
 With one project, ignore the rest of this section: nothing changes.
@@ -71,9 +73,9 @@ With more than one, put the proposed split (which projects, and what goes in eac
 >
 > This feature spans more than one project. Any change to this spec must be repeated in the sibling specs:
 >
-> - `<project>: .scratch/<feature-slug>/SPEC.md`
+> - `<project>: <where the spec is>`
 >
-> (One bullet per sibling, project name and relative path only, never an absolute path.)
+> (One bullet per sibling, project name and where its spec is: the relative path `.scratch/<feature-slug>/SPEC.md` on local markdown, or the issue reference, such as `owner/repo#12`, on a tracker. Never an absolute path.)
 
 ## Problem Statement
 

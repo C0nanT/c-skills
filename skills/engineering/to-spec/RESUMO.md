@@ -8,4 +8,4 @@
 
 **Arquivos:** `SKILL.md` (original em inglês), `TRADUCAO.pt-BR.md` (tradução) e este `RESUMO.md`.
 
-<!-- aligned-with: sha256:63cb922e4ea16243f7383881eea833ed3973052bec4c7732ce26988462491fa4 -->
+<!-- aligned-with: sha256:dd68f9bb509498f3d241d7b24c234dc598597daacc490b1df7c464981137007e -->

@@ -8,4 +8,4 @@
 
 **Arquivos:** `SKILL.md` (original em inglês), `TRADUCAO.pt-BR.md` (tradução) e este `RESUMO.md`. Usa as skills `tdd` e `review-axes`, além de `/archive-feature`.
 
-<!-- aligned-with: sha256:0303afe4617e1ac2870948b2f5b09c6c5c1f5add3caf5f0f919f756390b9646d -->
+<!-- aligned-with: sha256:aca8b0d24be12e89b34e63d3bb4754c51d3d199571484e2ac20930d495c312b9 -->

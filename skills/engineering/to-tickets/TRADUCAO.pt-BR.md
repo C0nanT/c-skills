@@ -92,12 +92,12 @@ NÃO feche nem modifique nenhuma issue-pai.
 
 Quando a especificação abre com o aviso `Multi-project feature`, a funcionalidade abrange vários projetos (repositórios git) e o `/to-spec` escreveu uma spec por projeto. Com um projeto só, ignore esta seção: nada muda.
 
-Leia as specs irmãs que o aviso lista (`<project>: <caminho relativo>`) e a seção **Contract**, e então detalhe todos os projetos acessíveis nesta única execução:
+Leia as specs irmãs que o aviso lista (`<project>: <onde a spec está>`: um caminho relativo, ou a referência da issue num tracker) e a seção **Contract**, achando a pasta de cada projeto pela regra de "Mais de um projeto" do `/to-spec`, e então detalhe todos os projetos acessíveis nesta única execução:
 
 - Cada projeto numera os seus tickets a partir de `01` e publica no próprio tracker: a cadeia de destino do passo 6 roda uma vez para cada projeto.
-- Uma dependência entre projetos vai em "Blocked by" como texto, `<project>: <NN>-<slug>` (por exemplo `back: 02-endpoint-pix`), nos dois modelos. Continua sendo texto mesmo onde o tracker tem arestas nativas de bloqueio, porque uma aresta nativa não atravessa trackers. As dependências dentro de um projeto seguem as regras de sempre.
+- Uma dependência entre projetos vai em "Blocked by" como texto, `<project>: <ref do ticket>` (`<NN>-<slug>` no markdown local, por exemplo `back: 02-endpoint-pix`; a referência da issue num tracker, por exemplo `back: owner/repo#14`), nos dois modelos. Continua sendo texto mesmo onde o tracker tem arestas nativas de bloqueio, porque uma aresta nativa não atravessa trackers. As dependências dentro de um projeto seguem as regras de sempre.
 - A fatia continua vertical dentro do seu projeto. O lado que consome o contrato é construído e testado contra o **Contract**, não contra o código do outro projeto, e assim pode ser entregue sem esperar o outro lado.
-- Quando a funcionalidade precisa ser comprovada entre os projetos, termine com um **ticket de integração** em um deles, bloqueado pelos tickets dos dois lados. Quando só uma pessoa pode rodar a verificação de ponta a ponta, faça dele um **ticket de gate** (`> **Gate:** human: <what the person does>`).
+- Quando a funcionalidade precisa ser comprovada entre os projetos, termine com um **ticket de integração** em um deles, bloqueado pelos tickets dos dois lados. Quando só uma pessoa pode rodar a verificação de ponta a ponta, faça dele um **ticket de gate** (`> **Gate:** human: <o que a pessoa faz>`).
 - Um projeto cujo repositório ou spec esta sessão não consegue ler fica sem tickets. Liste-o no fim como pendente, para que a execução possa ser repetida para ele.
 
 <local-ticket-template>
@@ -107,7 +107,7 @@ Leia as specs irmãs que o aviso lista (`<project>: <caminho relativo>`) e a se�
 
 > **Difficulty:** Heavy | Standard | Light: **suggested model:** <model> (Claude Code) / <model> (Cursor). Suggestion only, use whatever model you have to hand.
 
-> **Gate:** human: <what the person does>   (gate tickets only)
+> **Gate:** human: <o que a pessoa faz>   (gate tickets only)
 
 **Spec:** the path of the spec this ticket comes from, relative to this ticket file (with the default layout, `../SPEC.md`). Omit the line only when no spec file exists (the plan came from the conversation).
 
@@ -115,7 +115,7 @@ Leia as specs irmãs que o aviso lista (`<project>: <caminho relativo>`) e a se�
 
 **Seams:** the seams from the spec's Testing Decisions that this ticket exercises, one per bullet. If the ticket tests no seam (for example a pure config change), write "None" explicitly. Never leave the line out.
 
-**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)". A ticket in another project is written `<project>: <NN>-<slug>`.
+**Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)". A ticket in another project is written `<project>: <ticket ref>`.
 
 Status: ready-for-agent
 
@@ -129,7 +129,7 @@ Status: ready-for-agent
 
 > **Difficulty:** Heavy | Standard | Light: **suggested model:** <model> (Claude Code) / <model> (Cursor). Suggestion only, use whatever model you have to hand.
 
-> **Gate:** human: <what the person does>   (gate tickets only)
+> **Gate:** human: <o que a pessoa faz>   (gate tickets only)
 
 A linha de dificuldade é a primeira coisa no corpo da issue, com a linha `Gate` logo abaixo dela num ticket de gate, as duas acima de todas as seções.
 
@@ -152,10 +152,10 @@ Os seams das Testing Decisions da especificação que este ticket exercita, um p
 
 ## Blocked by
 
-- Uma referência a cada ticket bloqueador, ou "None (can start immediately)". Um ticket de outro projeto é escrito `<project>: <NN>-<slug>`. Omita esta seção quando todos os bloqueadores tiverem sido definidos como arestas nativas.
+- Uma referência a cada ticket bloqueador, ou "None (can start immediately)". Um ticket de outro projeto é escrito `<project>: <ref do ticket>`. Omita esta seção quando todos os bloqueadores tiverem sido definidos como arestas nativas.
 
 </issue-template>
 
 Em qualquer uma das formas, evite caminhos de arquivo específicos ou trechos de código: eles ficam desatualizados rápido. Exceção: se um protótipo produziu um trecho que codifica uma decisão com mais precisão do que a prosa consegue (máquina de estados, reducer, schema, formato de tipo), inclua-o e observe brevemente que veio de um protótipo. Reduza ao essencial das partes ricas em decisão, não uma demo funcional; apenas os pontos importantes.
 
-<!-- aligned-with: sha256:a0a5d87724b58c64624037e30f12185e353f7a3b245ab4382647efbd61c98f77 -->
+<!-- aligned-with: sha256:943c181f387cb6c1b6c1e23cecae444aacb5223b948e88289e65153fff6f4fd9 -->

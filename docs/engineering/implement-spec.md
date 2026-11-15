@@ -57,9 +57,9 @@ The closing `review-axes` step syncs boxes from the code, so the orchestrator na
 
 ## When the spec spans several projects
 
-If the spec opens with the multi-project notice written by [to-spec](./to-spec.md), or a ticket's "Blocked by" has an entry like `back: 02-endpoint-pix`, the run treats that entry as a dependency in another project. When that project's folder is reachable, it reads the ticket's status there: ready means the blocker is met. Not ready, or not reachable, counts as blocked, so the ticket waits while every free ticket gets built, and the run does not stop.
+A feature that spans several repositories has a spec and a set of tickets in each, and a ticket here can depend on one that lives elsewhere. The run counts such a dependency as met only when it can see the other ticket is ready, so a project it cannot reach never gets built against a guess: its dependents wait while every free ticket still gets built, and the run does not stop.
 
-The run only reads other projects and never edits their files. The one exception is the sibling spec: if the run changes the spec (a correction found while building), it applies the same change to the sibling specs it can reach, so the **Contract** stays identical. The final report lists each ticket left waiting on another project with the ticket it depends on, and each sibling spec it could not update. With one project, none of this applies.
+It only reads the other projects, so one run never leaves half-finished changes in a repository it was not asked to build. The sibling spec is the exception, because the **Contract** is only a contract while it reads the same everywhere: a correction found while building is repeated in the siblings it can reach, and the final report names the tickets left waiting and any sibling it could not update. With one project, none of this applies.
 
 ## The integration branch
 
