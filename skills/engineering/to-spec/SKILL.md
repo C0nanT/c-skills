@@ -42,7 +42,7 @@ A **project** is a git repository. A monorepo is one project, and a folder that 
 Candidates come from three places:
 
 - The root of the repository the session is in.
-- The subfolders of its parent folder that are git repositories (one level down only).
+- When the session is in a folder that is not a git repository (a parent folder holding several projects), its subfolders that are git repositories (one level down only).
 - The folders in `additionalDirectories` that are git repositories.
 
 Only a candidate the feature touches gets a spec. Detect this from the conversation and what you explored; do not ask which candidates exist.

@@ -41,7 +41,7 @@ Um **projeto** é um repositório git. Um monorepo é um projeto só, e uma past
 Os candidatos vêm de três lugares:
 
 - A raiz do repositório em que a sessão está.
-- As subpastas da pasta-mãe dele que são repositórios git (só um nível abaixo).
+- Quando a sessão está numa pasta que não é repositório git (uma pasta-mãe com vários projetos), as subpastas dela que são repositórios git (só um nível abaixo).
 - As pastas do `additionalDirectories` que são repositórios git.
 
 Só recebe spec o candidato em que a funcionalidade mexe. Detecte isso pela conversa e pelo que você explorou; não pergunte quais candidatos existem.
@@ -133,4 +133,4 @@ Quaisquer outras observações sobre a funcionalidade.
 
 </spec-template>
 
-<!-- aligned-with: sha256:43ac07844188693d5308cbbd399e6471c955e829b6ae7dab15aa9dc53c017bb2 -->
+<!-- aligned-with: sha256:63cb922e4ea16243f7383881eea833ed3973052bec4c7732ce26988462491fa4 -->

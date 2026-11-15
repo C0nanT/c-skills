@@ -21,7 +21,7 @@ Reach for it when the build is too big for one agent session and must be split a
 
 ## When the feature spans several projects
 
-If the feature touches more than one git repository, `to-spec` notices on its own and writes one spec in each project involved. A project here means a git repository: a monorepo counts as one, and a folder with no git is left out. The candidates are the repository the session is in, the sibling repositories one level down in its parent folder, and the repositories in `additionalDirectories`. Only the ones the feature touches get a spec.
+If the feature touches more than one git repository, `to-spec` notices on its own and writes one spec in each project involved. A project here means a git repository: a monorepo counts as one, and a folder with no git is left out. The candidates are the repository the session is in, the repositories one level down when the session is in a parent folder that is not itself a repository, and the repositories in `additionalDirectories`. Only the ones the feature touches get a spec.
 
 The proposed split (which projects, and what goes in each) comes in the same single batch as the seams, as a guess to confirm. Every spec uses the same slug, holds only that project's part, and carries a **Contract** section describing the other side (routes, payloads, events), with the same text in all of them. Each spec opens with a multi-project notice listing its siblings as `project: .scratch/<slug>/SPEC.md` and saying that any change must be repeated in them. The tracker is chosen separately for each project. With one project, none of this applies.
 
