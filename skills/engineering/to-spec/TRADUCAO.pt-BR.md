@@ -11,13 +11,14 @@ Esta skill pega o contexto da conversa atual e o entendimento da base de código
 - Limite-se às poucas que de fato mudam o que a especificação diz.
 - Leve a sua melhor suposição junto de cada uma, para que o usuário possa responder apenas confirmando.
 - Os seams (passo 3) são uma dessas perguntas: coloque os seams propostos no lote como sua melhor suposição. Se nada mais alcançar o critério, faça uma única pergunta curta, só sobre os seams.
+- Quando a funcionalidade abrange mais de um projeto, a separação proposta vai no mesmo lote (veja "Mais de um projeto").
 - Depois escreva a especificação. Nunca fique parado esperando respostas que você poderia ter assumido e sinalizado.
 
-Se nada alcançar esse critério, escreva a especificação sem perguntar nada, exceto os seams: esses são sempre confirmados, no lote ou na única pergunta curta sobre seams.
+Se nada alcançar esse critério, escreva a especificação sem perguntar nada, exceto os seams (e a separação em projetos, quando há mais de um): esses são sempre confirmados, no lote ou na única pergunta curta.
 
 ## Processo
 
-1. **Resolva onde publicar.** Esta decisão nunca precisa de pergunta: a cadeia abaixo sempre chega a algum destino, então escolha o destino em silêncio e leve-o ao passo 4, em vez de apresentar um seletor.
+1. **Resolva onde publicar.** Esta decisão nunca precisa de pergunta: a cadeia abaixo sempre chega a algum destino, então escolha o destino em silêncio e leve-o ao passo 4, em vez de apresentar um seletor. Com mais de um projeto, rode esta cadeia uma vez para cada projeto (veja "Mais de um projeto").
 
    1. Se o usuário pediu explicitamente, nesta execução, para publicar no GitHub, GitLab, markdown local ou outro tracker: use esse.
    2. Senão, se `docs/agents/issue-tracker.md` existir (escrito pelo `/setup-skills`) e indicar um tracker: use esse.
@@ -33,6 +34,28 @@ Se nada alcançar esse critério, escreva a especificação sem perguntar nada, 
 
 4. Escreva a especificação usando o modelo abaixo e publique-a no destino resolvido no passo 1. Aplique o rótulo de triagem `ready-for-agent`: não é preciso triagem adicional. (Para **markdown local**, "aplicar um rótulo" significa escrever uma linha `Status: ready-for-agent` perto do topo do arquivo.)
 
+## Mais de um projeto
+
+Um **projeto** é um repositório git. Um monorepo é um projeto só, e uma pasta que não é repositório git nunca é um projeto (nada ali é versionado, e o `/implement-spec` não tem como fazer branch).
+
+Os candidatos vêm de três lugares:
+
+- A raiz do repositório em que a sessão está.
+- As subpastas da pasta-mãe dele que são repositórios git (só um nível abaixo).
+- As pastas do `additionalDirectories` que são repositórios git.
+
+Só recebe spec o candidato em que a funcionalidade mexe. Detecte isso pela conversa e pelo que você explorou; não pergunte quais candidatos existem.
+
+Com um projeto só, ignore o resto desta seção: nada muda.
+
+Com mais de um, coloque a separação proposta (quais projetos, e o que fica em cada um) no lote único, junto dos seams, como palpite a confirmar. Depois escreva uma spec por projeto:
+
+- O mesmo slug em todos os projetos (`.scratch/<feature-slug>/SPEC.md`, ou o equivalente no tracker).
+- Só a parte daquele projeto, com as seções de sempre.
+- A seção **Contract**, com exatamente o mesmo texto em todas as specs da funcionalidade.
+- O aviso de multiprojeto no topo.
+- A cadeia de destino do passo 1 roda uma vez para cada projeto, então cada um usa o próprio tracker.
+
 <destination-conventions>
 
 - **GitHub**: `gh issue create --title "..." --body "..."` (heredoc para o corpo de várias linhas). Rótulos de triagem via `--label`.
@@ -42,6 +65,14 @@ Se nada alcançar esse critério, escreva a especificação sem perguntar nada, 
 </destination-conventions>
 
 <spec-template>
+
+> **Multi-project feature.** (Só quando há mais de um projeto; omita caso contrário. Fica no topo, abaixo da linha `Status:` no markdown local.)
+>
+> This feature spans more than one project. Any change to this spec must be repeated in the sibling specs:
+>
+> - `<project>: .scratch/<feature-slug>/SPEC.md`
+>
+> (Um item por irmã, só o nome do projeto e o caminho relativo, nunca um caminho absoluto.)
 
 ## Problem Statement
 
@@ -79,6 +110,10 @@ NÃO inclua caminhos de arquivo específicos nem trechos de código. Eles podem 
 
 Exceção: se um protótipo produziu um trecho que codifica uma decisão com mais precisão do que a prosa consegue (máquina de estados, reducer, schema, formato de tipo), inclua-o dentro da decisão relevante e observe brevemente que veio de um protótipo. Reduza ao essencial das partes ricas em decisão, não uma demo funcional; apenas os pontos importantes.
 
+## Contract
+
+(Só quando há mais de um projeto; omita caso contrário.) O outro lado desta funcionalidade: rotas, payloads, eventos, o que cada projeto fornece e o que consome. Completo, e com exatamente o mesmo texto em todas as specs da funcionalidade.
+
 ## Testing Decisions
 
 Uma lista das decisões de teste tomadas. Inclua:
@@ -98,4 +133,4 @@ Quaisquer outras observações sobre a funcionalidade.
 
 </spec-template>
 
-<!-- aligned-with: sha256:d5feb908b9fecb03482437a72b443a032ee3e2d4b8ec0b82986405f0c44c0060 -->
+<!-- aligned-with: sha256:43ac07844188693d5308cbbd399e6471c955e829b6ae7dab15aa9dc53c017bb2 -->

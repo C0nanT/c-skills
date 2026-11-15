@@ -12,13 +12,14 @@ This skill takes the current conversation context and codebase understanding and
 - Keep it to the few that actually change what the spec says.
 - Carry your best guess with each one, so the user can answer by confirming.
 - The seams (step 3) are one of those questions: put your proposed seams in the batch as the best guess. If nothing else clears the bar, ask one short question about the seams only.
+- When the feature spans more than one project, the proposed split goes in the same batch (see "More than one project").
 - Then write the spec. Never stall waiting on answers you could have assumed and flagged.
 
-If nothing clears that bar, write the spec without asking anything, except the seams: those are always confirmed, in the batch or as the one short seams-only question.
+If nothing clears that bar, write the spec without asking anything, except the seams (and the project split, when there is more than one project): those are always confirmed, in the batch or as the one short question.
 
 ## Process
 
-1. **Resolve where to publish.** This one never needs a question: the chain below always lands somewhere, so pick a destination silently and carry it into step 4 rather than presenting a picker.
+1. **Resolve where to publish.** This one never needs a question: the chain below always lands somewhere, so pick a destination silently and carry it into step 4 rather than presenting a picker. With more than one project, run this chain once for each project (see "More than one project").
 
    1. If the user explicitly asked this run to publish to GitHub, GitLab, local markdown, or another tracker: use that.
    2. Else if `docs/agents/issue-tracker.md` exists (written by `/setup-skills`) and names a tracker: use that.
@@ -34,6 +35,28 @@ If nothing clears that bar, write the spec without asking anything, except the s
 
 4. Write the spec using the template below, then publish it to the destination resolved in step 1. Apply the `ready-for-agent` triage label: no need for additional triage. (For **Local markdown**, "applying a label" means writing a `Status: ready-for-agent` line near the top of the file instead.)
 
+## More than one project
+
+A **project** is a git repository. A monorepo is one project, and a folder that is not a git repository is never a project (nothing there is versioned, and `/implement-spec` cannot branch).
+
+Candidates come from three places:
+
+- The root of the repository the session is in.
+- The subfolders of its parent folder that are git repositories (one level down only).
+- The folders in `additionalDirectories` that are git repositories.
+
+Only a candidate the feature touches gets a spec. Detect this from the conversation and what you explored; do not ask which candidates exist.
+
+With one project, ignore the rest of this section: nothing changes.
+
+With more than one, put the proposed split (which projects, and what goes in each) in the single batch, next to the seams, as a best guess to confirm. Then write one spec per project:
+
+- The same slug in every project (`.scratch/<feature-slug>/SPEC.md`, or the tracker's equivalent).
+- Only that project's part, with the usual sections.
+- The **Contract** section, word for word identical in every spec of the feature.
+- The multi-project notice at the top.
+- The destination chain from step 1 runs once for each project, so each one uses its own tracker.
+
 <destination-conventions>
 
 - **GitHub**: `gh issue create --title "..." --body "..."` (heredoc for the multi-line body). Triage labels via `--label`.
@@ -43,6 +66,14 @@ If nothing clears that bar, write the spec without asking anything, except the s
 </destination-conventions>
 
 <spec-template>
+
+> **Multi-project feature.** (Only when there is more than one project; omit otherwise. Goes at the top, below the `Status:` line for local markdown.)
+>
+> This feature spans more than one project. Any change to this spec must be repeated in the sibling specs:
+>
+> - `<project>: .scratch/<feature-slug>/SPEC.md`
+>
+> (One bullet per sibling, project name and relative path only, never an absolute path.)
 
 ## Problem Statement
 
@@ -79,6 +110,10 @@ A list of implementation decisions that were made. This can include:
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
 Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## Contract
+
+(Only when there is more than one project; omit otherwise.) The other side of this feature: routes, payloads, events, what each project provides and what it consumes. Complete, and word for word the same in every spec of the feature.
 
 ## Testing Decisions
 

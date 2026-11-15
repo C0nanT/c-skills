@@ -19,6 +19,12 @@ Reach for it when the build is too big for one agent session and must be split a
 | Decided, and the work spans several sessions | `/to-spec`, then [to-tickets](./to-tickets.md) |
 | A [wayfinder](./wayfinder.md) map has cleared | `/to-spec #<map_issue>` |
 
+## When the feature spans several projects
+
+If the feature touches more than one git repository, `to-spec` notices on its own and writes one spec in each project involved. A project here means a git repository: a monorepo counts as one, and a folder with no git is left out. The candidates are the repository the session is in, the sibling repositories one level down in its parent folder, and the repositories in `additionalDirectories`. Only the ones the feature touches get a spec.
+
+The proposed split (which projects, and what goes in each) comes in the same single batch as the seams, as a guess to confirm. Every spec uses the same slug, holds only that project's part, and carries a **Contract** section describing the other side (routes, payloads, events), with the same text in all of them. Each spec opens with a multi-project notice listing its siblings as `project: .scratch/<slug>/SPEC.md` and saying that any change must be repeated in them. The tracker is chosen separately for each project. With one project, none of this applies.
+
 ## Prerequisites
 
 `to-spec` publishes into your issue tracker, so [setup-skills](./setup-skills.md) must have configured the tracker and triage labels for this repo first. Either kind works: a real tracker like GitHub or Linear, or local markdown files under `.scratch/`, which is supported out of the box. It applies the `ready-for-agent` label itself, no separate triage pass needed.
@@ -69,6 +75,7 @@ A tracker issue may not return a very large spec in full, and there is no local 
 - It starts writing instead of asking you a new round of questions.
 - It shows you the seams before it writes, and proposes as few as it can.
 - It uses your project's nouns, not generic product-management boilerplate.
+- On a multi-project feature, each project got a spec with the same slug and the same Contract text, and no spec was written for a project the feature does not touch.
 - You remember making every decision in it. It invented nothing to fill a section.
 - The out-of-scope section lists real things. The things you refused are usually the most useful lines on the page.
 
