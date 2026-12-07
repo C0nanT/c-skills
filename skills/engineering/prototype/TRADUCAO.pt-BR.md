@@ -11,8 +11,8 @@ Um protótipo é **código descartável que responde a uma pergunta**. A pergunt
 
 Identifique qual pergunta está sendo respondida, usando o prompt do usuário, o código ao redor ou perguntando, caso o usuário esteja disponível:
 
-- **"Esta lógica / modelo de estados parece correto?"** → [LOGIC.pt-BR.md](LOGIC.pt-BR.md). Construa um único arquivo HTML compartilhável (botões de livre exploração mais passos guiados em abas) que leve a máquina de estados por casos difíceis de raciocinar só no papel, e que uma pessoa não desenvolvedora consiga conduzir.
-- **"Como isto deveria ser visualmente?"** → [UI.pt-BR.md](UI.pt-BR.md). Gere várias variações de UI radicalmente diferentes em uma única rota, alternáveis por um parâmetro de busca na URL e uma barra flutuante inferior.
+- **"Esta lógica / modelo de estados parece correto?"** → leia [LOGIC.pt-BR.md](LOGIC.pt-BR.md).
+- **"Como isto deveria ser visualmente?"** → leia [UI.pt-BR.md](UI.pt-BR.md).
 
 Os dois branches produzem artefatos muito diferentes, então errar a escolha desperdiça o protótipo inteiro. Se a pergunta for genuinamente ambígua e o usuário não puder ser consultado, use o branch que combine melhor com o código ao redor (um módulo de backend → lógica; uma página ou componente → UI) e declare a suposição no topo do protótipo.
 
@@ -25,4 +25,4 @@ Os dois branches produzem artefatos muito diferentes, então errar a escolha des
 5. **Mostre o estado.** Depois de cada ação (lógica) ou a cada troca de variação (UI), imprima ou renderize o estado completo relevante para que o usuário veja o que mudou.
 6. **Registre ao terminar.** Incorpore as decisões validadas ao código real e, em seguida, registre o próprio protótipo como **fonte primária**: faça commit dele em um branch descartável, fora da main, e deixe uma referência de contexto para esse branch na issue de implementação. Registre também a resposta (o veredito e a pergunta que ele resolveu) na issue ou em um commit. A branch main mantém apenas a decisão validada.
 
-<!-- aligned-with: sha256:714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3 -->
+<!-- aligned-with: sha256:04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a -->

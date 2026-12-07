@@ -73,7 +73,9 @@ The orchestrator lands each finished branch itself, with one `git merge --no-ff`
 
 If the spec, the tickets or the repo's own instructions (`CLAUDE.md`, `AGENTS.md`) explicitly say to commit straight to `main`, `main` is the integration branch and no branch is created. Implementers still get their worktrees and temporary local branches, and the final step cleans them up. Without that explicit instruction, nothing changes: the skill creates the integration branch.
 
-The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge and marks it ready at the end. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
+The tracker decides whether a pull request exists at all. If your tracker closes work through PRs, or you ask for one, the skill opens a draft PR after the first merge. At the end it rewrites the PR body, comments the code review's reports on the PR and marks it ready. Otherwise the run stops on the integration branch with every ticket resolved the way your tracker closes work, which works fully offline against a local markdown tracker.
+
+The orchestrator delegates all hands-on work to subagents, debugging included. It keeps only the clean merges, the one serial run of the shared-state tests, and preparing and checking a human gate.
 
 Implementers talk to the orchestrator through context pointers (the spec, the ticket, shared exploration notes, earlier commits) rather than pasted summaries. This keeps each subagent's prompt small and leaves room in the orchestrator's window for the graph.
 

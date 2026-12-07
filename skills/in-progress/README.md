@@ -14,4 +14,4 @@ npx skills@latest add C0nanT/c-skills --skill=<name>
 - **[writing-shape](./writing-shape/SKILL.md)**: Take a markdown file of raw material and shape it into an article paragraph by paragraph, arguing format choices at each step.
 - **[claude-handoff](./claude-handoff/SKILL.md)**: Hand the current conversation off to a fresh background agent that picks up the work immediately, seeded with a handoff summary via `claude --bg`. User-invoked.
 - **[setup-devcontainer](./setup-devcontainer/SKILL.md)**: Set up a Compose-based devcontainer that inherits the host's git, CLI and agent identity: the toolchain lives in the container, the host stays clean, and nothing needs re-authenticating. User-invoked.
-- **[chief-of-staff](./chief-of-staff/SKILL.md)**: Pursue a long-running goal in a single session by co-ordinating subagents. User-invoked.
+- **[chief-of-staff](./chief-of-staff/SKILL.md)**: Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. User-invoked.

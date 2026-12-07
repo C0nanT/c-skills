@@ -24,6 +24,9 @@ EXCLUDED_PATHS=(
   "docs/engineering/domain-modeling.md"
   "docs/engineering/codebase-design.md"
   "docs/productivity/teach.md"
+  # Upstream in-progress skills this fork declined (2026-12 sync).
+  "skills/in-progress/software-factory"
+  "skills/in-progress/perfect-docs"
   # Upstream's own repo governance and release tooling (issue policy, triage
   # workflows, changesets release). This fork has no release pipeline.
   "SCOPE.md"
@@ -33,6 +36,10 @@ EXCLUDED_PATHS=(
   ".github/workflows/triage-label.yml"
   "CHANGELOG.md"
   "package.json"
+  "package-lock.json"
+  # Upstream CI that needs npm and package.json, which this fork drops.
+  ".github/workflows/check.yml"
+  "scripts/check-frontmatter.mjs"
   "CONTRIBUTING.md"
   # Deleted upstream; upstream keeps an archived docs page, this fork does not.
   "docs/engineering/resolving-merge-conflicts.md"

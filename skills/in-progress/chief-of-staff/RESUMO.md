@@ -1,11 +1,11 @@
 # Resumo: chief-of-staff
 
-**O que faz:** transforma a sessão em um "chefe de gabinete" que persegue um objetivo de longo prazo, delegando todo o trabalho a subagentes e pensando em duas trilhas ao mesmo tempo: a tática (a tarefa atual) e a estratégica (melhorar o ambiente para as próximas tarefas). Guarda a memória em uma wiki de páginas markdown datadas, que citam commits e sobrevivem à sessão. Sugere agendas recorrentes e insiste em três princípios: um ambiente que guie o agente ao acerto ("poço do sucesso"), fontes de dados úteis e a regra de "sem gambiarras".
+**O que faz:** transforma a sessão em um "chefe de gabinete" com duas tarefas: delegar o trabalho a subagentes em segundo plano, instruídos com ponteiros de contexto, e lembrar o que cada um ensinou em uma wiki de páginas markdown datadas, que citam commits e sobrevivem à sessão (de preferência uma wiki compartilhada que já exista). A conversa com o usuário fica na sessão. Roda procedimentos de outras skills (`retro` em parte das sessões dos subagentes; `to-spec`, `to-tickets` e `implement-spec` para grandes blocos de trabalho). Depois de uma tarefa com atrito, oferece mudanças no ambiente: interfaces restritas, fontes de dados e correção de causas em vez de gambiarras.
 
-**Quando usar:** quando você tem um objetivo longo, que vai acumular conhecimento ao longo de muitas mensagens, e quer uma coordenação contínua.
+**Quando usar:** quando você quer que uma sessão coordene trabalho delegado e guarde o que aprendeu para a próxima sessão.
 
 **Como invocar:** `/chief-of-staff`. É uma skill só para o usuário (`disable-model-invocation: true`). Está em `in-progress/`, ou seja, é beta.
 
 **Arquivos:** `SKILL.md` (original em inglês), `TRADUCAO.pt-BR.md` (tradução) e este `RESUMO.md`.
 
-<!-- aligned-with: sha256:d13f3a542a4664f27bf14977811ee9dcd83fae03655b20720b3441850a2008a4 -->
+<!-- aligned-with: sha256:1f508d8ebbdbad8704bb24c5016094897a4ebbfe5804e370434b5e5fbeb59c4a -->

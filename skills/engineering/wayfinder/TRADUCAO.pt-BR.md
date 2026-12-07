@@ -75,7 +75,7 @@ A resposta não faz parte do corpo; ela é registrada na resolução (veja [Perc
 Todo ticket é **HITL** (human in the loop, trabalhado _com_ um humano que fala por si) ou **AFK**, conduzido só pelo agente. Um ticket HITL só se resolve por essa troca ao vivo; o agente nunca responde pelo lado do humano nessa troca (um agente de grilling que responde às próprias perguntas quebrou essa regra).
 
 - **Research** (AFK): ler documentação, APIs de terceiros ou recursos locais como bases de conhecimento para trazer um fato do qual uma decisão depende. Resolvido por um **subagente** que chama a ferramenta Skill com "research". Use quando for preciso conhecimento fora do diretório de trabalho atual.
-- **Prototype** (HITL): elevar a fidelidade da discussão criando um artefato barato, rústico e concreto para reagir, um esboço, uma versão rápida, um stub, ou código de UI ou lógica, via ferramenta Skill com "prototype". Linka o protótipo como um asset. Use quando "como deveria parecer" ou "como deveria se comportar" é a pergunta-chave.
+- **Prototype** (HITL): chame a ferramenta Skill com "prototype". Linka o protótipo como um asset. Use quando "como deveria parecer" ou "como deveria se comportar" é a pergunta-chave.
 - **Grilling** (HITL): conversa, uma pergunta de cada vez. O caso padrão. Sempre chame a ferramenta Skill com "grilling".
 - **Task** (HITL ou AFK): trabalho manual que precisa acontecer antes de uma _decisão_ poder ser tomada: nada a decidir, prototipar ou pesquisar, mas a discussão está bloqueada até que isso seja feito. Cadastrar-se num serviço para que sua API possa ser avaliada, provisionar acesso, mover dados para que seu formato possa ser visto. Este é o único tipo que _faz_ em vez de decidir, e só se justifica por desbloquear uma decisão, não por entregar o destino. O agente conduz sozinho onde puder (AFK); caso contrário, entrega ao humano um checklist preciso (HITL). Resolvido quando o trabalho está feito; a resposta registra o que foi feito e quaisquer fatos resultantes (local das credenciais, novas URLs, contagens de linhas) dos quais tickets posteriores dependem.
 
@@ -127,4 +127,4 @@ O usuário invoca com um mapa (URL ou número). Um ticket é **opcional**: sem u
 
 O usuário pode rodar tickets desbloqueados em paralelo, então espere que outras sessões estejam editando o tracker ao mesmo tempo.
 
-<!-- aligned-with: sha256:59cb071bd5bf920a05b981d93c2383d2edadd6395612a0d40109bac05503f866 -->
+<!-- aligned-with: sha256:3fc08046efb28e9fb566763d77aa79ca253aa4ea606428ace1b712e0c16f4b14 -->

@@ -2,7 +2,7 @@
 
 `implement` builds work that has already been decided. You point it at a ticket, a spec, or the plan you just agreed in the conversation, and it writes the code, drives [tdd](./tdd.md) at the seams, typechecks as it goes, refactors its own diff once the suite is green, runs [review-axes](./review-axes.md) at the end, commits the work to the current branch, and hands you a one-line verdict.
 
-It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a ready-to-commit diff plus a message. That is what separates it from typing "build this" at a fresh agent, which will happily redesign the work while it builds it.
+It never reopens the plan. There is no interview, no clarifying round, no proposal of a different approach. Whatever was settled upstream is the input, and the skill's whole job is to turn that into a committed diff. That is what separates it from typing "build this" at a fresh agent, which will happily redesign the work while it builds it.
 
 ## When to reach for it
 
@@ -32,7 +32,7 @@ If the tickets came from [to-tickets](./to-tickets.md), the tracker they live on
 
 A run is seven beats, in order:
 
-1. Read the ticket or spec and work out the seams.
+1. Read the ticket and its spec, if it has one, and work out the seams.
 2. Drive [tdd](./tdd.md) at the pre-agreed seams, one red-green slice at a time.
 3. Typecheck often, run single test files as it goes.
 4. Run the full test suite once, at the end.
@@ -41,7 +41,7 @@ A run is seven beats, in order:
 7. Commit the work to the current branch.
 8. Give a verdict (🟢 / 🟡 / 🔴).
 
-One run covers one ticket. The tickets [to-tickets](./to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, you commit from the message it wrote, clear again. Each ticket is self-contained, which is what makes the previous ticket's context disposable.
+One run covers one ticket. The tickets [to-tickets](./to-tickets.md) produces are tracer-bullet vertical slices sized to fit a single fresh context window, so the intended rhythm is: clear context, implement one ticket, it commits, clear again. Each run needs only its ticket and the spec, which is what makes the previous ticket's context disposable.
 
 ## Human gates
 
@@ -71,7 +71,7 @@ The "pre-agreed" part matters, and it is also the skill's weakest point. Nothing
 
 **It finished, but my ticket is still open and the acceptance criteria are still unchecked.**
 
-Half expected. `implement` has no completion step: it ends at a commit *message* (you still commit) and never closes the work item, on GitHub Issues or on the local markdown tracker, so it is not a tracker integration problem. It also does not act on the findings `review-axes` produced. The checkboxes are different here, this fork moved that job into `review-axes`, which after its Spec review flips the `- [ ]` boxes on a **local markdown** spec or ticket to match what the code actually did, and advances `Status:` to `ready-for-human` once they are all checked. On a remote tracker, and for closing the ticket itself, reconcile it yourself. This bites hardest on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
+Half expected. `implement` has no completion step: it ends at a commit and never closes the work item, on GitHub Issues or on the local markdown tracker, so it is not a tracker integration problem. It also does not act on the findings `review-axes` produced. The checkboxes are different here, this fork moved that job into `review-axes`, which after its Spec review flips the `- [ ]` boxes on a **local markdown** spec or ticket to match what the code actually did, and advances `Status:` to `ready-for-human` once they are all checked. On a remote tracker, and for closing the ticket itself, reconcile it yourself. This bites hardest on a dependency chain, because `to-tickets` defines the frontier as tickets whose blockers are all closed. If nothing gets closed, nothing ever becomes visibly unblocked.
 
 **What do the coloured circles at the end mean?**
 
@@ -89,11 +89,9 @@ Not with `/implement`: one invocation, one ticket. For a whole spec in one run, 
 
 Not built in. It commits straight to the current branch. Several people find this too eager, because the code lands before they can verify it works. There is no configuration flag and no PR mode. Override it in the invocation ("commit to a branch and open a PR") or in your local copy of the skill. When the agent does write the PR, [pr](./pr.md) shapes its body.
 
-**`review-axes` says it cannot see my changes.**
+**Can I keep the review out of the run?**
 
-Given a ref, `review-axes` reviews `git diff <fixed-point>...HEAD`, which excludes staged and working-tree changes, so upstream, where `implement` runs the review before committing, there is nothing in that diff to review unless an interim commit already exists. This fork fixes it from both ends: `review-axes` has a working-tree mode, and `implement` hands it **the unstaged working tree** as the fixed point instead of a ref. If you see an empty review, check that the run really passed working-tree mode; otherwise commit first and review against the point you branched from.
-
-Separately, some people deliberately do not want the review inside the run at all, because an agent reviewing the code it just wrote is biased toward its own solution. Running [review-axes](./review-axes.md) in a fresh session against a fixed point is a legitimate alternative, and is the same reason that skill runs its two axes in separate sub-agents.
+Yes. Some people do not want it there, because an agent reviewing the code it just wrote is biased toward its own solution. Running [review-axes](./review-axes.md) in a fresh session against a fixed point is a valid alternative. The same bias is why that skill runs its two axes in separate sub-agents.
 
 **One ticket burned 150k tokens. Am I using it wrong?**
 
@@ -109,7 +107,7 @@ On purpose. Tickets and specs live under `.scratch/`, which gets wiped from time
 
 **`/implement #2` in a fresh session worked on something completely unrelated.**
 
-The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference from the issue tracker and states its title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
+The agent resolved `#2` against another numbered list in context, such as a todo file or checklist, rather than the configured tracker. `implement` now fetches a passed reference (and its spec, if any) from the issue tracker, states the ticket's title before starting, and asks when the reference is ambiguous. Check that title matches the ticket you meant; passing the issue URL or `owner/repo#2` removes the ambiguity entirely.
 
 ## It's working if
 

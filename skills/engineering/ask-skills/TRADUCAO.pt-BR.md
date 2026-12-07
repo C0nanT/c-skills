@@ -23,7 +23,7 @@ O caminho que a maior parte do trabalho percorre. Você tem uma ideia e quer que
    - **`/handoff`** de volta com o que você aprendeu, e referencie-o a partir da thread da ideia original.
 3. **Ramificação: é uma construção de várias sessões?**
    - **Sim** → **`/to-spec`** (transforma a thread em uma especificação), depois **`/to-tickets`** para dividi-la em tickets de tracer bullet, cada um declarando suas **arestas de bloqueio**. Depois trabalhe os tickets de uma de duas formas:
-     - **`/implement`** por ticket, **com `/clear` do contexto entre cada um**. Em um tracker local, é um arquivo por ticket em `.scratch/<feature>/tickets/`, trabalhados manualmente, primeiro os bloqueadores; em um tracker real, as arestas viram links nativos de bloqueio, então qualquer ticket cujos bloqueadores estejam concluídos pode ser pego. Cada ticket é autocontido, então o contexto do anterior é descartável. (`/delegate-tickets`, em Independentes, roda esse laço sem supervisão, um subagente por ticket.)
+     - **`/implement`** por ticket, **com `/clear` do contexto entre cada um**. Em um tracker local, é um arquivo por ticket em `.scratch/<feature>/tickets/`, trabalhados manualmente, primeiro os bloqueadores; em um tracker real, as arestas viram links nativos de bloqueio, então qualquer ticket cujos bloqueadores estejam concluídos pode ser pego. Cada execução precisa só do seu ticket e da especificação, então o contexto do anterior é descartável. (`/delegate-tickets`, em Independentes, roda esse laço sem supervisão, um subagente por ticket.)
      - **`/implement-spec`** para a especificação inteira em uma única execução. Ela lê os tickets como um **grafo de tarefas**, roda subagentes implementadores sobre a **fronteira** de prontos em paralelo, junta tudo em um **branch de integração** (um branch novo, ou a `main` quando a especificação ou as instruções do repo mandam commitar nela) e, em seguida, executa um único `/review-axes` sobre ele. Use quando preferir orquestrar a construção a conduzir cada ticket por conta própria. `/to-spec`, `/to-tickets` e `/implement-spec` também cobrem uma feature que mexe em mais de um repositório git (uma pasta-mãe ou `additionalDirectories`): uma especificação e um conjunto de tickets por projeto, com os bloqueios entre projetos escritos como texto.
    - **Não** → **`/implement`** aqui mesmo, na mesma janela de contexto.
 
@@ -37,7 +37,7 @@ O caminho que a maior parte do trabalho percorre. Você tem uma ideia e quer que
 
 ### Higiene de contexto
 
-Mantenha os passos 1 a 3 em **uma única janela de contexto ininterrupta** (não compacte nem limpe até depois do `/to-tickets`), para que o grilling, a especificação e os tickets se apoiem no mesmo raciocínio. Cada `/implement` então começa do zero, trabalhando a partir do ticket. Rode o `/retro` na sessão que ele vai analisar, antes de limpar; depois de limpar, aponte-o para o log dessa sessão.
+Mantenha os passos 1 a 3 em **uma única janela de contexto ininterrupta** (não compacte nem limpe até depois do `/to-tickets`), para que o grilling, a especificação e os tickets se apoiem no mesmo raciocínio. Cada `/implement` então começa do zero, trabalhando a partir do ticket e da sua especificação. Rode o `/retro` na sessão que ele vai analisar, antes de limpar; depois de limpar, aponte-o para o log dessa sessão.
 
 O limite disso é a **smart zone**: a janela (cerca de 150 mil tokens nos modelos de ponta) dentro da qual o modelo ainda raciocina com nitidez. Se uma sessão se aproximar dela antes do `/to-tickets`, não force em um estado degradado; use `/compact` no limite de fase mais próximo e siga em frente (veja Limites de fase).
 
@@ -91,4 +91,4 @@ Fora do fluxo principal.
 - **`/setup-skills`**: rode antes do seu primeiro fluxo de engenharia para configurar o issue tracker, os rótulos de triagem, a organização dos documentos e as regras de negação do `.claude/settings.json` do projeto para git destrutivo. Trackers de issues customizados também funcionam.
 - **`/setup-solid`**: opcional, uma vez por repositório. Escreve uma seção SOLID no `CLAUDE.md` que vincula todos os fluxos seguintes: no nível de arquitetura, independente de linguagem, e delimitada pela **regra do escoteiro** (boy scout rule). SOLID se aplica ao código novo e ao código que uma mudança já toca, então a base de código converge uma mudança por vez. Enquanto o `/improve-codebase-architecture` encontra uma refatoração a _fazer_, esta define o padrão com que o código é _escrito_.
 
-<!-- aligned-with: sha256:86a0f1a44775455b7c572f6a0e44a31edca72e9fa076d07ebbeb41ba9b0c8dff -->
+<!-- aligned-with: sha256:c314eb3b7d883acdbcad5ccf528696e5d232e1b24bfa7f7523278c6a6682e972 -->

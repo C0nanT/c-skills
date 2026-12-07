@@ -8,4 +8,4 @@
 
 **Arquivos:** `SKILL.md` (original em inglês), `TRADUCAO.pt-BR.md` (tradução), os modelos-semente `issue-tracker-github`, `issue-tracker-gitlab`, `issue-tracker-local`, `triage-labels`, `domain`, `git-guardrails` (cada um em inglês e em `.pt-BR.md`) e este `RESUMO.md`.
 
-<!-- aligned-with: sha256:33fc613f25f57eb317ed501cc16fb18d708d2fd0f9933a097574b4fed6c29745 -->
+<!-- aligned-with: sha256:ff6ea1ae6b154b1530fc493cd5307ad46531340e76a1d5ae125512b644a3278e -->

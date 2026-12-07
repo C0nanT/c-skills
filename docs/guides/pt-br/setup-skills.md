@@ -47,7 +47,7 @@ Se o repo já usa outras strings (ex: `bug:triage`), mapeia aqui.
 
 **Seção C: Docs de domínio**: Layout do `GLOSSARY.md` e ADRs:
 - Contexto único: um `GLOSSARY.md` + `docs/adr/` na raiz
-- Multi-contexto: `GLOSSARY-MAP.md` apontando para contextos por módulo (monorepos)
+- Multi-contexto: `GLOSSARY-MAP.md` apontando para um `GLOSSARY.md` por contexto, oferecido só quando o repositório tem vários contextos delimitados (bounded contexts, no sentido de DDD)
 
 **Seção D: Git guardrails**: Bloquear git destrutivo no Claude Code deste repo? (recomendado: sim)
 - Acrescenta regras em `permissions.deny` do `.claude/settings.json` do projeto: `push`, `reset --hard`, `clean` (também na forma `git -C <dir> …`), delete forçado de branch e tag, `checkout .`/`restore .`, `stash drop`/`clear`

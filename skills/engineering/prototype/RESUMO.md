@@ -8,4 +8,4 @@
 
 **Arquivos:** `SKILL.md` (original em inglês) e `TRADUCAO.pt-BR.md` (tradução), além de `LOGIC.md` / `LOGIC.pt-BR.md` (caminho de lógica), `UI.md` / `UI.pt-BR.md` (caminho de UI) e este `RESUMO.md`.
 
-<!-- aligned-with: sha256:714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3 -->
+<!-- aligned-with: sha256:04a5df3294f0af9d45607555c356cb80853ae13c6e93cfa5eb7eb8f8e22aff7a -->

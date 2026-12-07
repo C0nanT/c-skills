@@ -5,7 +5,7 @@ description: "Implement a piece of work based on a spec or set of tickets. Use w
 
 Implement the work described by the user in the spec or tickets, in six steps. Each step is done only when its completion criterion holds. A run with gates refactors and commits each stretch at its gate, and commits the last stretch (step 5) before it reviews (step 4): see **Order of a gated run** under **Human gates**.
 
-If the user passes a ticket reference, fetch it from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 ## Subagent effort
 
@@ -48,7 +48,7 @@ Done when: the refactor is either kept with a green suite, or undone back to the
 
 ## 4. Review
 
-Invoke the /review-axes skill now, as a real Skill call. Give it **the unstaged working tree** as its fixed point: the changes are not in any commit yet, so a ref-based diff would come back empty. In a gated run, follow the order in **Human gates** instead: the fixed point is the recorded run-start sha. Alongside it, pass the path of the ticket you were given, or the spec path when there is no ticket, as the spec argument, so it never has to search for the spec and syncs the right checkboxes. Leave acceptance-criteria checkboxes (`- [ ]` / `- [x]`) in the spec or tickets to `/review-axes`, which syncs them after the Spec review based on what the code actually did.
+Invoke the /review-axes skill now, as a real Skill call. Give it **the unstaged working tree** as its fixed point, so the review covers exactly this run's changes, none of them staged or committed yet. In a gated run, follow the order in **Human gates** instead: the fixed point is the recorded run-start sha. Alongside it, pass the path of the ticket you were given, or the spec path when there is no ticket, as the spec argument, so it never has to search for the spec and syncs the right checkboxes. Leave acceptance-criteria checkboxes (`- [ ]` / `- [x]`) in the spec or tickets to `/review-axes`, which syncs them after the Spec review based on what the code actually did.
 
 Done when: `/review-axes` has returned its Standards and Spec reports in this run. Steps 1 to 3 passing is the input to this step, never a substitute for it: the Verdict below is built from the review's output, so it cannot be written until the review exists.
 

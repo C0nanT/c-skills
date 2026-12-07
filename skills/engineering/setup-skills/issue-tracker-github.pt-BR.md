@@ -45,8 +45,8 @@ Usadas pelo `/wayfinder`. O **mapa** é uma única issue com issues **filhas** c
 - **Mapa**: uma única issue com o rótulo `wayfinder:map`, contendo o corpo de Notes / Decisions-so-far / Fog. `gh issue create --label wayfinder:map`.
 - **Ticket filho**: uma issue vinculada ao mapa como sub-issue do GitHub (veja **Tornar uma issue sub-issue de um pai**). Onde sub-issues não estiverem habilitadas, adicione a filha a uma lista de tarefas no corpo do mapa e coloque `Part of #<map>` no topo do corpo da filha. Rótulos: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Uma vez reivindicado, o ticket é atribuído ao dev que conduz o mapa.
 - **Bloqueio**: veja **Bloqueio** em Convenções.
-- **Consulta da fronteira**: liste os filhos abertos do mapa (`gh issue list --state open`, restrito às sub-issues / lista de tarefas do mapa), descarte qualquer um com bloqueador aberto (veja **Contar bloqueadores abertos**, ou uma issue aberta na linha `Blocked by`) ou com responsável; vence o primeiro na ordem do mapa.
+- **Consulta da fronteira**: liste as sub-issues abertas do mapa sem responsável e sem bloqueador aberto, na ordem do mapa; vence a primeira. `gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\(.number) \(.title)"'`. Sem sub-issues, leia os filhos na lista de tarefas do mapa e descarte qualquer um com responsável ou com uma issue aberta na linha `Blocked by`.
 - **Reivindicar**: `gh issue edit <n> --add-assignee @me`, a primeira escrita da sessão.
 - **Resolver**: `gh issue comment <n> --body "<answer>"`, depois `gh issue close <n>`, depois acrescente um ponteiro de contexto (resumo + link) às Decisions-so-far do mapa.
 
-<!-- aligned-with: sha256:300de4a94e4cfd8b7ca81b6b5ef0af612907a306f2928d3efcb45f5226be710b -->
+<!-- aligned-with: sha256:b4d37ab76f7beed75406e998cda47f649839dedf2d40cdbcfed6a8dc9545ebb0 -->

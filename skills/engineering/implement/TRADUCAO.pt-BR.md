@@ -5,7 +5,7 @@ description: "Implemente um trabalho com base em uma especificação ou conjunto
 
 Implemente o trabalho descrito pelo usuário na especificação ou nos tickets, em seis passos. Cada passo só está concluído quando o seu critério de conclusão é atendido. Uma execução com gates refatora e commita cada trecho no seu gate, e commita o último trecho (passo 5) antes de revisar (passo 4): veja **Ordem de uma execução com gates** em **Gates humanos**.
 
-Se o usuário passar a referência de um ticket, busque-o no issue tracker e informe o título antes de começar. Se a referência for ambígua, pergunte.
+Se o usuário passar a referência de um ticket, busque-o (e a especificação dele, se houver) no issue tracker e informe o título antes de começar. Se a referência for ambígua, pergunte.
 
 ## Esforço dos subagentes
 
@@ -48,7 +48,7 @@ Pronto quando: a refatoração foi mantida com a suíte verde, ou desfeita até 
 
 ## 4. Revisar
 
-Invoque a skill /review-axes agora, como uma chamada real de Skill. Dê a ela **a árvore de trabalho não staged** como ponto fixo: as mudanças ainda não estão em nenhum commit, então um diff baseado em referência voltaria vazio. Em uma execução com gates, siga a ordem de **Gates humanos**: o ponto fixo é o sha de início registrado da execução. Junto, passe o caminho do ticket que você recebeu, ou o caminho da especificação quando não houver ticket, como argumento de spec, para que ela nunca precise procurar a especificação e sincronize os checkboxes certos. Deixe os checkboxes dos critérios de aceitação (`- [ ]` / `- [x]`) na especificação ou nos tickets para o `/review-axes`, que os sincroniza após a revisão de Spec com base no que o código realmente fez.
+Invoque a skill /review-axes agora, como uma chamada real de Skill. Dê a ela **a árvore de trabalho não staged** como ponto fixo, para que a revisão cubra exatamente as mudanças desta execução, nenhuma delas ainda staged ou em commit. Em uma execução com gates, siga a ordem de **Gates humanos**: o ponto fixo é o sha de início registrado da execução. Junto, passe o caminho do ticket que você recebeu, ou o caminho da especificação quando não houver ticket, como argumento de spec, para que ela nunca precise procurar a especificação e sincronize os checkboxes certos. Deixe os checkboxes dos critérios de aceitação (`- [ ]` / `- [x]`) na especificação ou nos tickets para o `/review-axes`, que os sincroniza após a revisão de Spec com base no que o código realmente fez.
 
 Pronto quando: `/review-axes` tiver devolvido seus relatórios de Standards e de Spec nesta execução. Os passos 1 a 3 concluídos são a entrada desta etapa, nunca um substituto para ela: o Veredito abaixo é construído a partir da saída da revisão, então ele não pode ser escrito antes de a revisão existir.
 
@@ -98,4 +98,4 @@ Um **ticket de gate** só avança quando uma pessoa executa uma ação (um `terr
 3. Revisar, com o sha de início registrado da execução como ponto fixo.
 4. As correções que a revisão provocar vão em um commit final. Se elas mudarem o que um gate confirmado aplicou, reaplique esse gate conforme **Reaplique depois de uma correção tardia**.
 
-<!-- aligned-with: sha256:101bc47c19cd625ca64373718756eeac82edcc2ad2c1ae2f50d2622f84ea8e12 -->
+<!-- aligned-with: sha256:10b0d46d2ce8e0db1efe2c5c5e357dcb0086302c1a75e8f2e23b7553ca0de619 -->

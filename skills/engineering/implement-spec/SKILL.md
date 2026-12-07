@@ -12,7 +12,7 @@ The goal is the entire spec implemented on a single **integration branch**, with
 
 The tickets are not a list of steps. They are a **task graph** with blocking relationships between them. This means there is always a **frontier** of tickets which are ready to be grabbed.
 
-Start every subagent with a fresh context window.
+Delegate all hands-on work, including debugging, to subagents, each started with a fresh context window. The exceptions, which you do yourself, are the clean merges in step 5, running the shared-state tests in step 7, and preparing and verifying a gate in **Human gates**.
 
 Communication to and from subagents should be sparse. Communicate primarily through **context pointers**: to the spec, tickets, research notes, and previous commits. Don't duplicate information already available via pointers.
 
@@ -74,7 +74,7 @@ When the spec opens with the `Multi-project feature` notice, or a ticket's "Bloc
 
 8. Call the Skill tool with `review-axes` on the integration branch, passing the spec path as its spec argument. Pass it the criteria a person confirmed at a gate (ticked `- [x]` by the confirmation) and name them as not to be flipped, since it syncs checkboxes from the code. After it returns, re-tick any of them it flipped back to `- [ ]` before step 9. Fix all issues raised by the review in a single fresh fix-up **implementer subagent**. If the fixes touch code covered by shared-state tests, rerun those tests serially afterwards.
 
-9. If a draft PR exists, mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch, with the ticket, model, effort table from **Models and effort**, and what **More than one project** says to report.
+9. If a draft PR exists, rewrite its body (keeping the closing references), comment the `review-axes` reports on it and mark it ready for review. Otherwise, resolve each ticket the way the issue tracker closes work, and report the integration branch, with the ticket, model, effort table from **Models and effort**, and what **More than one project** says to report.
    On a local markdown tracker, resolving a ticket means marking its file in the main checkout (not a worktree): flip each acceptance criterion the integration branch implements to `- [x]`, judged from the step-8 Spec report and the ticket's merged work, leave unmet ones `- [ ]` (a gate criterion the person confirmed is ticked), and set `Status: ready-for-human` once every box is ticked. A ticket with an unticked box keeps its status and is listed in the report. This is what `/archive-feature` checks before it archives the feature.
 
 10. Clean up all **implementer subagent** worktrees and their temporary local branches.

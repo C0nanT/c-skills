@@ -8,4 +8,4 @@
 
 **Arquivos:** `SKILL.md` (original em inglês), `TRADUCAO.pt-BR.md` (tradução), `PHASE-BOUNDARIES.md` / `PHASE-BOUNDARIES.pt-BR.md` (árvore de limites de fase, em inglês e em português) e este `RESUMO.md`.
 
-<!-- aligned-with: sha256:86a0f1a44775455b7c572f6a0e44a31edca72e9fa076d07ebbeb41ba9b0c8dff -->
+<!-- aligned-with: sha256:c314eb3b7d883acdbcad5ccf528696e5d232e1b24bfa7f7523278c6a6682e972 -->

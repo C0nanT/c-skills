@@ -2,7 +2,7 @@
 
 ## O que é
 
-Uma skill user-invoked que revisa o diff entre `HEAD` e um ponto fixo que você informa (commit, branch, tag, merge-base, etc.) em **dois eixos independentes**:
+Uma skill user-invoked que revisa as mudanças desde um ponto fixo que você informa (commit, branch, tag, merge-base, etc.) em **dois eixos independentes**:
 
 - **Standards**: o código segue os padrões documentados deste repositório?
 - **Spec**: o código implementa fielmente o que o ticket ou a spec pediu?
@@ -44,7 +44,7 @@ O último caso passa o caminho da spec explicitamente; útil quando o arquivo n�
 
 ### 1. Fixar o ponto de comparação
 
-A skill captura o diff com `git diff <ponto-fixo>...HEAD` (três pontos, contra o merge-base) e lista os commits com `git log <ponto-fixo>..HEAD --oneline`.
+A skill captura o diff com `git diff --merge-base <ponto-fixo>` (contra o merge-base, incluindo mudanças staged e não staged) mais os arquivos não rastreados (`git ls-files --others --exclude-standard`), e lista os commits com `git log <ponto-fixo>..HEAD --oneline`. Com "the unstaged working tree" como ponto fixo, usa só `git diff` (árvore de trabalho contra o índice).
 
 Antes de seguir, confirma que a referência resolve (`git rev-parse`) e que o diff não está vazio. Referência inválida ou diff vazio falha aqui: não dentro dos sub-agentes.
 

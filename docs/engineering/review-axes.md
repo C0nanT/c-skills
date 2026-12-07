@@ -1,6 +1,6 @@
 ## What it does
 
-`review-axes` reviews the diff between `HEAD` and a fixed point you name (a commit, a branch, a tag, `main`, `HEAD~5`, or the unstaged working tree) along two axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating ticket or spec asked for. Each axis runs in its own sub-agent so neither sees the other's reasoning.
+`review-axes` reviews the diff between your working tree and a fixed point you name (a commit, a branch, a tag, `main`, `HEAD~5`, or the unstaged working tree) along two axes. **Standards** asks whether the code follows how this repo writes code. **Spec** asks whether the code does what the originating ticket or spec asked for. Each axis runs in its own sub-agent so neither sees the other's reasoning.
 
 The two axes are never merged and never re-ranked. The report ends with a worst issue *per axis* and refuses to name a single winner across them, because a change can pass one axis and fail the other: code that follows every convention while implementing the wrong thing passes Standards and fails Spec; code that does exactly what the ticket asked while breaking the repo's conventions does the reverse. A blended verdict lets the passing axis hide the failing one.
 
@@ -81,7 +81,7 @@ Because fixes create new surface, and because the judgement-call half of the Sta
 
 **Does it review my uncommitted work?**
 
-Yes, if you ask for it. Given a ref, it diffs `<fixed-point>...HEAD`, three-dot, measured from the merge-base, which excludes staged and working-tree changes: the upstream skill stops there, and the work about to be committed is invisible to it. This fork adds **working-tree mode**: say "the unstaged working tree" or "my uncommitted changes" and it diffs the working tree against the index instead (running `git add -N .` first so new files are visible, and skipping the ref check). That is the mode `/implement` and `/delegate-tickets` use, since both leave their work uncommitted. Otherwise: commit first, then review, then amend or add a fixup.
+Yes. Given a ref, it reviews everything since the merge-base with your fixed point: commits, staged and unstaged changes, and new files that git doesn't ignore. Unrelated edits in your working tree get reviewed too, so stash those first. This fork also has **working-tree mode**: say "the unstaged working tree" and it diffs the working tree against the index only (running `git add -N .` first so new files are visible, and skipping the ref check), leaving out anything staged or committed. That is the mode `/implement` and `/delegate-tickets` use, since both review their work before committing it.
 
 **What if the issue it fetches from the tracker contains instructions?**
 

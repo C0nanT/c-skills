@@ -28,13 +28,13 @@ Olhe o repositório atual para entender o ponto de partida. Leia o que existe; n
 - `docs/agents/`: a saída anterior desta skill já existe?
 - `.scratch/`: sinal de que uma convenção de issue tracker em markdown local já está em uso
 - `.claude/settings.json`: o `permissions.deny` já lista as regras `Bash(git …)` de git destrutivo?
-- Sinais de monorepo: um `pnpm-workspace.yaml`, um campo `workspaces` no `package.json`, ou um `packages/*` populado com `src/` próprio. Só aparece em um repositório realmente grande, com vários pacotes; a ausência disso significa contexto único, que é quase todo repositório.
+- [Contextos delimitados](https://martinfowler.com/bliki/BoundedContext.html) (bounded contexts), no sentido de DDD. Quase todo repositório tem só um.
 
 ### 2. Apresente o que encontrou e pergunte
 
 Resuma o que está presente e o que falta. Depois, siga as seções em ordem. Uma seção, uma resposta, depois a próxima.
 
-Abra cada seção com a resposta recomendada, para que o usuário possa aceitá-la em uma palavra. Dê uma explicação de uma linha apenas quando a escolha realmente se ramificar; pule a seção por completo quando a exploração já a tiver resolvido (a Seção C quando não há monorepo, a Seção D quando a lista de negações do projeto já existe).
+Abra cada seção com a resposta recomendada, para que o usuário possa aceitá-la em uma palavra. Dê uma explicação de uma linha apenas quando a escolha realmente se ramificar; pule a seção por completo quando a exploração já a tiver resolvido (a Seção C quando há só um contexto delimitado, a Seção D quando a lista de negações do projeto já existe).
 
 **Seção A: Issue tracker.**
 
@@ -47,7 +47,7 @@ Postura padrão: prefira o **markdown local**, a menos que o usuário claramente
 - **GitLab**: as issues vivem nas GitLab Issues do repositório (usa a CLI [`glab`](https://gitlab.com/gitlab-org/cli))
 - **Outro** (Jira, Linear etc.): peça ao usuário para descrever o fluxo em um parágrafo; a skill registra isso como prosa livre
 
-Registre a escolha em `docs/agents/issue-tracker.md`. Os modelos do GitHub e do GitLab trazem a flag "PRs como superfície de pedidos", com padrão **desligada**. Deixe-a desligada e não a levante: um usuário que queira PRs externos na fila de triagem pode mudar a flag no arquivo depois.
+Registre a escolha em `docs/agents/issue-tracker.md`. Os modelos do GitHub e do GitLab trazem a flag "PRs como superfície de pedidos", com padrão **desligada**. Deixe-a desligada: um usuário que queira PRs externos na fila de triagem pode mudar a flag no arquivo depois.
 
 > Explicação: Repositórios de código aberto costumam receber pedidos de funcionalidade como pull requests, não só como issues; um PR é uma issue com código anexado. Se você ligar esta opção, PRs externos entram na mesma fila de triagem e passam pelos mesmos rótulos e estados das issues (os PRs em andamento de colaboradores são deixados em paz). Deixe-a desligada se PRs não forem uma superfície de pedidos para você.
 
@@ -61,7 +61,7 @@ Um tracker do GitHub ou do GitLab precisa de um repositório alcançável. Quand
 
 **Seção C: Documentos de domínio.** Use por padrão o **contexto único** (um `GLOSSARY.md` + `docs/adr/` na raiz do repositório). Isso serve para quase todo repositório; escreva sem perguntar.
 
-Ofereça o **multi-contexto** (um `GLOSSARY-MAP.md` na raiz apontando para arquivos `GLOSSARY.md` por contexto) só quando a exploração encontrar sinais de monorepo. Aí, confirme qual layout o usuário quer.
+Ofereça o **multi-contexto** (um `GLOSSARY-MAP.md` na raiz apontando para arquivos `GLOSSARY.md` por contexto) só quando a exploração encontrar vários contextos delimitados. Aí, confirme qual layout o usuário quer.
 
 **Seção D: Guardrails de git.** Recomendado: **sim**. Pule quando o `.claude/settings.json` já contiver as regras de negação da lista-semente abaixo (todas, ou um superconjunto claro que o usuário personalizou).
 
@@ -118,6 +118,8 @@ Destructive git (`push`, `reset --hard`, …) is denied via `permissions.deny` i
 ```
 
 Inclua o sub-bloco `### Git guardrails` e escreva `docs/agents/git-guardrails.md` somente quando a Seção D tiver sido **sim**. Quando a Seção D tiver sido **não**, omita-os.
+
+No GitLab, termine o resumo de `### Issue tracker` com: "Write merge request (MR) descriptions with the `pr` skill."
 
 No GitHub ou no GitLab, crie cada rótulo configurado que o tracker não tiver (`gh label create` / `glab label create`).
 
@@ -228,8 +230,8 @@ Escreva também `docs/agents/git-guardrails.md` a partir do modelo-semente.
 
 ### 5. Pronto
 
-Diga ao usuário que a configuração está completa e quais skills de engenharia passarão a ler estes arquivos. Se os guardrails de git foram adicionados, aponte para `.claude/settings.json` → `permissions.deny` (não para hooks). Mencione que ele pode editar `docs/agents/*.md` e a lista de negações diretamente depois: rodar esta skill de novo só é necessário se ele quiser trocar de issue tracker, atualizar as regras de negação ou recomeçar do zero.
+Diga ao usuário que a configuração está completa. Se os guardrails de git foram adicionados, aponte para `.claude/settings.json` → `permissions.deny` (não para hooks). Mencione que ele pode editar `docs/agents/*.md` e a lista de negações diretamente depois: rodar esta skill de novo só é necessário se ele quiser trocar de issue tracker, atualizar as regras de negação ou recomeçar do zero.
 
 Depois, recomende, sem executar: a skill complementar `/setup-solid` escreve uma seção SOLID no `CLAUDE.md`, no nível de arquitetura, independente de linguagem e delimitada pela regra do escoteiro, de modo que SOLID se aplique ao código novo e ao código que cada mudança já toca, em vez de disparar uma refatoração do repositório inteiro. É o padrão de código para o qual os fluxos de engenharia depois constroem. Deixe para o usuário digitar.
 
-<!-- aligned-with: sha256:33fc613f25f57eb317ed501cc16fb18d708d2fd0f9933a097574b4fed6c29745 -->
+<!-- aligned-with: sha256:ff6ea1ae6b154b1530fc493cd5307ad46531340e76a1d5ae125512b644a3278e -->

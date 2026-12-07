@@ -8,7 +8,7 @@ O usuário pediu uma **retrospectiva**. Você está sugerindo melhorias no **amb
 
 ## Passos
 
-1. Chame a ferramenta Skill com `writing-for-agents` para obter o guia de estilo de escrita.
+1. Chame a ferramenta Skill com `writing-for-agents` para obter o guia de estilo dos arquivos de orientação (steering files).
 
 2. Leia as fontes primárias da sessão que o usuário indicar. Isso pode exigir pesquisar nos logs de sessão desta máquina. Se o usuário não indicar uma sessão, use a atual por padrão.
 
@@ -43,4 +43,4 @@ Você tem acesso a vários arquivos no repositório:
 - Documentação: use a documentação como arquivos de referência, apontados por outros arquivos. Procure documentação existente antes de escrever uma nova.
 - Skills: use skills para documentação (já que a descrição delas entra na janela de contexto do agente), ou para comandos invocados pelo usuário. Siga as orientações da skill `writing-for-agents`.
 
-<!-- aligned-with: sha256:e852b653078b8e29046962589c38b65f63055ba2322588b2080b66ae01be4d12 -->
+<!-- aligned-with: sha256:d4072abccb4d5c1ae93a3fa3133216126b7279d484a9e427ad677038c2699010 -->

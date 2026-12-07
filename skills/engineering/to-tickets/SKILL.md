@@ -133,9 +133,9 @@ Status: ready-for-agent
 
 The difficulty line is the first thing in the issue body, with the `Gate` line directly below it on a gate ticket, both above every section.
 
-## Parent
+## Parent (optional)
 
-A reference to the parent issue on the tracker (if the source was an existing issue, otherwise omit this section).
+The parent issue's title followed by its reference on the tracker.
 
 ## What to build
 

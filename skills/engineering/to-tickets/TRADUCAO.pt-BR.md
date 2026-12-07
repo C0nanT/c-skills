@@ -133,9 +133,9 @@ Status: ready-for-agent
 
 A linha de dificuldade é a primeira coisa no corpo da issue, com a linha `Gate` logo abaixo dela num ticket de gate, as duas acima de todas as seções.
 
-## Parent
+## Parent (optional)
 
-Uma referência à issue-pai no tracker (se a origem for uma issue existente; caso contrário, omita esta seção).
+O título da issue-pai seguido da sua referência no tracker.
 
 ## What to build
 
@@ -158,4 +158,4 @@ Os seams das Testing Decisions da especificação que este ticket exercita, um p
 
 Em qualquer uma das formas, evite caminhos de arquivo específicos ou trechos de código: eles ficam desatualizados rápido. Exceção: se um protótipo produziu um trecho que codifica uma decisão com mais precisão do que a prosa consegue (máquina de estados, reducer, schema, formato de tipo), inclua-o e observe brevemente que veio de um protótipo. Reduza ao essencial das partes ricas em decisão, não uma demo funcional; apenas os pontos importantes.
 
-<!-- aligned-with: sha256:943c181f387cb6c1b6c1e23cecae444aacb5223b948e88289e65153fff6f4fd9 -->
+<!-- aligned-with: sha256:e09e3e46e6578b5c3b82680e3793522864b4ccb5a2a0909b38707c37cecb5c7e -->

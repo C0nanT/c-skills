@@ -12,7 +12,7 @@ O objetivo é a especificação inteira implementada em um único **branch de in
 
 Os tickets não são uma lista de passos. Eles formam um **grafo de tarefas** com relações de bloqueio entre si. Isso significa que sempre há uma **fronteira** de tickets prontos para serem pegos.
 
-Inicie cada subagente com uma janela de contexto nova.
+Delegue todo o trabalho prático, inclusive a depuração, a subagentes, cada um iniciado com uma janela de contexto nova. As exceções, que você faz por conta própria, são os merges limpos do passo 5, a execução dos testes de estado compartilhado no passo 7 e a preparação e a verificação de um gate em **Gates humanos**.
 
 A comunicação com subagentes deve ser esparsa. Comunique-se principalmente por **ponteiros de contexto**: a especificação, os tickets, as notas de pesquisa e os commits anteriores. Não duplique informações que já estão disponíveis por meio desses ponteiros.
 
@@ -74,9 +74,9 @@ Quando a especificação abre com o aviso `Multi-project feature`, ou o "Blocked
 
 8. Chame a ferramenta Skill com `review-axes` no branch de integração, passando o caminho da especificação como argumento de spec. Passe a ela os critérios que uma pessoa confirmou em um gate (marcados `- [x]` pela confirmação) e diga que não devem ser desmarcados, já que ela sincroniza as caixas a partir do código. Depois que ela retornar, marque de novo qualquer um que ela tenha voltado para `- [ ]` antes do passo 9. Corrija todos os problemas levantados pela revisão em um único **subagente implementador** de correção novo. Se as correções tocarem código coberto por testes de estado compartilhado, rode esses testes de novo, em série, depois.
 
-9. Se existir um PR em rascunho, marque-o como pronto para revisão. Caso contrário, resolva cada ticket da forma como o issue tracker encerra o trabalho e informe o branch de integração, com a tabela de ticket, modelo e esforço de **Modelos e esforço** e o que **Mais de um projeto** manda relatar.
+9. Se existir um PR em rascunho, reescreva o corpo dele (mantendo as referências de fechamento), comente nele os relatórios do `review-axes` e marque-o como pronto para revisão. Caso contrário, resolva cada ticket da forma como o issue tracker encerra o trabalho e informe o branch de integração, com a tabela de ticket, modelo e esforço de **Modelos e esforço** e o que **Mais de um projeto** manda relatar.
    Em um tracker local em markdown, resolver um ticket significa marcar o arquivo dele no checkout principal (não em um worktree): troque cada critério de aceitação que o branch de integração implementa para `- [x]`, com base no relatório de Spec do passo 8 e no trabalho mesclado do ticket, deixe os não atendidos como `- [ ]` (um critério de gate confirmado pela pessoa fica marcado) e defina `Status: ready-for-human` quando todas as caixas estiverem marcadas. Um ticket com alguma caixa desmarcada mantém o status e é listado no relatório. É isso que o `/archive-feature` verifica antes de arquivar a funcionalidade.
 
 10. Limpe todos os worktrees dos **subagentes implementadores** e seus branches locais temporários.
 
-<!-- aligned-with: sha256:aca8b0d24be12e89b34e63d3bb4754c51d3d199571484e2ac20930d495c312b9 -->
+<!-- aligned-with: sha256:01c3bf3c553882cb9c1a3d1373ccc1523efd25c1ee098d1b1d4d6963bd81b5fe -->

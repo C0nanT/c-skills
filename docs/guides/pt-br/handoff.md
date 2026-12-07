@@ -49,6 +49,7 @@ Vamos parar por aqui. Preciso continuar amanhã.
 ```
 
 O agente vai criar algo como `/tmp/handoff-2026-06-08-payments.md` com:
+- Data e hora em que foi escrito, e o aviso de que cada afirmação pode ter mudado desde então: o próximo agente confere branches, PRs e issues antes de agir
 - Resumo do que foi decidido sobre a integração de pagamentos
 - Referência ao spec publicado na issue #23
 - Estado: "OrderService interface definida, ainda falta implementar RefundProcessor"
